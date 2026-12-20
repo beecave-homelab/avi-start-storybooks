@@ -1,0 +1,121 @@
+# de kat op de maan
+# voorbeeld van een verhaal op avi start-niveau (het eerste boek uit deze skill)
+#
+# opbouw van dit bestand:
+#   - regels met # zijn koppen of aantekeningen: die telt de checker niet mee
+#   - elke zin op een eigen regel, hooguit vijf woorden, alleen kleine letters
+#   - een lege regel = een nieuwe bladzijde
+#   - controleer met: python3 scripts/avi_check.py story.txt
+
+## titel
+
+de kat op de maan.
+
+## bladzijde 1
+
+dit is poes.
+poes zit op het dak.
+
+## bladzijde 2
+
+de zon is in zee.
+wat is dat daar?
+dat is de maan.
+
+## bladzijde 3
+
+de maan is sip.
+wat is er?
+
+## bladzijde 4
+
+ik mis een maat.
+ik kom naar je toe.
+ik pak een koek.
+
+## bladzijde 5
+
+hop, poes, hop!
+poes zit in de boom.
+
+## bladzijde 6
+
+hop maar, poes!
+poes zit op de rook.
+
+## bladzijde 7
+
+daar is de maan!
+hop, poes, hop!
+
+## bladzijde 8
+
+poes zit op de maan.
+een maat!
+een maat!
+
+## bladzijde 9
+
+is de maan sip?
+nee hoor!
+een zoen van poes.
+
+## bladzijde 10
+
+poes eet een koek.
+de maan eet mee.
+zoet!
+
+## bladzijde 11
+
+poes is moe.
+ik kom weer.
+een zoen van de maan.
+
+## bladzijde 12
+
+poes zit op de mat.
+de maan is er weer.
+
+## bladzijde 13
+
+maan, mis je een maat?
+nee!
+poes is de maat.
+
+## einde
+
+dat was het.
+de kat op de maan.
+
+## zoekplaat
+
+zoek maar.
+wat is dat?
+
+## woordjes in de prent
+## (labels en verborgen woordjes: elk woord op een eigen regel)
+
+dak
+raam
+hek
+roos
+mus
+zon
+zee
+boot
+sip
+tas
+koek
+tak
+rook
+maat
+put
+zoen
+poot
+oor
+mat
+vis
+mok
+kat
+pop

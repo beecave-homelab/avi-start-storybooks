@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.venv/
+/dist/*
+!/dist/de-kat-op-de-maan-animated.html
+!/dist/de-kat-op-de-maan-interactive.html
+/books/*/index.html
+/books/*/shots/
