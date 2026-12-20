@@ -26,3 +26,9 @@ Use inline SVG and local assets. Keep navigation keyboard and touch accessible. 
 Run `python3 -m unittest discover -s tests -v` from the root after edits. A missing story.txt usually means a non-book folder was placed under books/. Keep shared tooling outside that directory.
 
 For a built book, open the exported file offline. Check every page, tap target, narration control and page boundary. Inspect phone and tablet layouts in both orientations and a desktop viewport. Report which devices were simulated and whether Dutch audio was actually heard.
+
+## Verplichte screenshots bij verhalen
+
+Elke PR die een verhaal toevoegt of wijzigt bevat per geraakt boek actuele screenshots in de PR-beschrijving. Dit geldt ook voor concept-PR's, tekstwijzigingen en gedeelde code die de weergave van boeken verandert. Bij een nieuw verhaal volstaat een representatieve opname. Toon bij wijzigingen dezelfde bladzijde op hetzelfde schermformaat vóór en na de wijziging. Toon alle relevante wijzigingen. Benoem bij een tekstconcept expliciet dat de tijdelijke leesweergave nog geen geïllustreerd boek is.
+
+Volg de alt-teksten uit .github/pull_request_template.md. Gebruik uitsluitend fictieve gegevens. Upload via GitHub of gebruik een aparte screenshotbranch en een vaste commit-URL. Bewaar reviewbeelden buiten de boekenkast. Lees de gepubliceerde PR terug, open elk beeld en controleer de inhoud. Vervang verouderde beelden na nieuwe wijzigingen. Een mislukte controle of ontbrekend beeld blokkeert goedkeuring. Laat screenshots weg bij wijzigingen zonder effect op verhalen.
