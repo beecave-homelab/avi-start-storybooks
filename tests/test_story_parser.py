@@ -28,6 +28,15 @@ class StoryParser(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), ['poes zit op de mat.', 'pip zit.\nhik!'])
 
+    def test_draft_without_manifest_keeps_page_validation(self):
+        (self.book / 'publish.json').unlink()
+        result = self.parse('## 1\npip.')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), ['pip.'])
+        for text in ['## titel\npip.', '## 2\npip.', '## 1\n# notitie']:
+            with self.subTest(text=text):
+                self.assertNotEqual(self.parse(text).returncode, 0)
+
     def test_wrong_count_order_or_empty_page(self):
         for second in ['', '## 3\npip.', '## 2\n# alleen uitleg']:
             with self.subTest(second=second):
