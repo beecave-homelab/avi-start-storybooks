@@ -12,7 +12,7 @@ const out = path.join(root, 'index.html');
 // The story must follow the avi start rules before anything is built.
 const aviProblems = require('./tools/avi-check.js').run();
 if (aviProblems) {
-  console.error('Build stopped: fix the words listed above in src/js/pages.js and src/js/scenes.js.');
+  console.error('Build stopped: fix the words listed above in story.txt, src/js/pages.js and src/js/scenes.js.');
   process.exit(1);
 }
 

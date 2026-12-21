@@ -18,6 +18,14 @@ De maan is sip. Ze mist een maatje. Poes pakt een koek en gaat op weg. Maar hoe 
 
 Voor het voorlezen van hele bladzijden heb je een Nederlandse stem op je apparaat nodig. Van veel losse woorden zit de uitspraak al in het boek.
 
+## De maan in de pan
+
+[<img src="docs/de-maan-in-de-pan.svg" width="240" alt="Pip en een mus kijken naar de maan in een rode pan">](https://beecave-homelab.github.io/avi-start-storybooks/de-maan-in-de-pan.html)
+
+Pip wil de maan pakken. Eén tik op het water en de maan is weg! Wacht even tot het water weer stil is. Zie je de maan nu ook in de mok van de mus?
+
+[**Lees de maan in de pan**](https://beecave-homelab.github.io/avi-start-storybooks/de-maan-in-de-pan.html)
+
 ## Zonder internet lezen of een boek delen
 
 Kies in de [boekenkast](https://beecave-homelab.github.io/avi-start-storybooks/) **download html**. Het hele boek zit in één bestand. Open het in je browser om zonder internet te lezen of stuur het door aan iemand anders.

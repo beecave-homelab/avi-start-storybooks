@@ -913,24 +913,24 @@ function garden(u,seed) {
 
 // Elke regel bepaalt de uitsnede, de blik van Pip en wat het water laat zien.
 const shots = {
-  1: {pip:[480,280,1.16,'happy',-6]},
+  1: {mat:true,pip:[480,280,1.16,'happy',-6]},
   2: {pip:[318,296,1,'wow',12],pan:[640,481,.78,'empty']},
   3: {pan:[500,366,1.37,'full']},
   4: {pip:[361,242,1.18,'happy',14],pan:[601,471,.86,'full']},
   5: {pan:[500,389,1.3,'splash'], finger:true},
   6: {pip:[648,229,1.05,'wow',-17],pan:[394,452,.99,'empty']},
   7: {pip:[500,244,1.13,'sip',-8],pan:[500,511,.72,'empty']},
-  8: {pip:[363,216,1.05,'happy',8],pan:[551,458,1,'full']},
+  8: {moonOffset:75,pip:[363,216,1.05,'happy',8],pan:[551,458,1,'full']},
   9: {pip:[347,375,.87,'up',-19],bird:[472,233,1.6],sky:[680,158,104]},
   10:{sky:[506,149,111],pan:[500,482,.88,'full']},
   11:{pip:[355,281,1.04,'wow',9],cup:[632,430,.8,'empty']},
   12:{bird:[345,219,1.65],cup:[551,358,.98,'full']},
   13:{pip:[325,295,.84,'happy',8],pan:[355,499,.64,'full'],cup:[681,510,.46,'full'],bird:[700,402,1.65],sky:[584,132,88]},
-  15:{sky:[500,202,135],bird:[520,473,2.1]},
-  17:{pip:[320,287,.84,'happy',-9],sky:[663,158,98],bird:[511,319,1.35],pan:[356,494,.63,'full'],cup:[682,483,.53,'full']},
+  klaar:{birdOffset:100,sky:[500,202,135],bird:[520,473,2.1]},
+  seekpage:{mat:true,pip:[320,287,.84,'happy',-9],sky:[663,158,98],bird:[511,319,1.35],pan:[356,494,.63,'full'],cup:[682,483,.53,'full']},
 };
 function draw(u,p) {
-  const shot=shots[p.num || p.i];
+  const shot=shots[p.num || p.kind];
   let svg=garden(u,17+p.i);
   const {sky,bird,pan,cup,finger}=shot;
   if(sky) svg+=moon(u,{x:sky[0],y:sky[1],r:sky[2],mood:p.kind==='klaar'?'sleep':'happy'});
@@ -1001,20 +1001,20 @@ function ripple(page) {
 function spots(n) {
   const shot=shots[n], list=[];
   function add(w,x,y) {
-    list.push({act:w,w,lx:x,ly:y,hidden:n===17 || ['roos','mat'].includes(w),
+    list.push({act:w,w,lx:x,ly:y,hidden:n==='seekpage' || ['roos','mat'].includes(w),
       sound:w==='mus'?'tjit':'ping',anim:'a-wiggle',
       onTap:['pan','mok','maan'].includes(w)?ripple:undefined,
-      after:n===17?seekAfter:undefined});
+      after:n==='seekpage'?seekAfter:undefined});
   }
   if(shot.pip) add('pip',shot.pip[0],Math.max(58,shot.pip[1]-shot.pip[2]*132-40));
   if(shot.sky) add('maan',shot.sky[0],shot.sky[1]+shot.sky[2]+38);
-  if(shot.bird) add('mus',shot.bird[0],shot.bird[1]-(n===15? -100:81));
+  if(shot.bird) add('mus',shot.bird[0],shot.bird[1]+(shot.birdOffset ?? -81));
   for(const [w,v] of [['pan',shot.pan],['mok',shot.cup]]) {
     if(!v) continue;
     add(w,v[0],v[1]+(w==='pan'?115:155)*v[2]);
-    if(v[3]==='full' && !shot.sky) add('maan',v[0]+(n===8?75:0),v[1]-112*v[2]-22);
+    if(v[3]==='full' && !shot.sky) add('maan',v[0]+(shot.moonOffset ?? 0),v[1]-112*v[2]-22);
   }
-  if(n===1 || n===17) add('mat',519,616);
+  if(shot.mat) add('mat',519,616);
   add('roos',229,530);
   return list;
 }
@@ -1024,9 +1024,9 @@ const PAGES=[
   {kind:'van',...A('blue'),hotspots:[]},
   ...STORY.map((text,i)=>({num:i+1,text,scene:'draw',hotspots:spots(i+1),...A(Object.keys(ACCENTS)[i%6])})),
   {kind:'klaar',scene:'draw',text:'dat was het.\nde maan in de pan',cls:'klaar',...A('green'),
-   extraIn:'<button class="big-btn" data-nav="restart" type="button">weer!</button>',hotspots:spots(15)},
+   extraIn:'<button class="big-btn" data-nav="restart" type="button">weer!</button>',hotspots:spots('klaar')},
   {kind:'woorden',scene:'woorden',vb:'0 0 1000 420',...A('pink'),hotspots:[]},
-  {kind:'seekpage',scene:'draw',text:'zoek maar.\nwat is dat?',...A('orange'),hotspots:spots(17)}
+  {kind:'seekpage',scene:'draw',text:'zoek maar.\nwat is dat?',...A('orange'),hotspots:spots('seekpage')}
 ];
 PAGES.forEach((p) => { if (p.i === undefined) p.i = PAGES.indexOf(p); });
 

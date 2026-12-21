@@ -1,5 +1,18 @@
 const fs = require('node:fs');
-const text = fs.readFileSync(require('node:path').join(__dirname, 'story.txt'), 'utf8');
-const pages = text.trim().split(/\n\s*\n/).filter(block => /^## \d+\n/.test(block));
-if (pages.length !== 13) throw Error('Verwacht 13 genummerde bladzijden');
-module.exports = pages.map(block => block.split('\n').slice(1).join('\n'));
+const path = require('node:path');
+const { pages: expected } = require('./publish.json');
+const text = fs.readFileSync(path.join(__dirname, 'story.txt'), 'utf8');
+const pages = [];
+for (const block of text.trim().split(/\r?\n\s*\r?\n/)) {
+  const [heading, ...lines] = block.split(/\r?\n/);
+  const match = /^## (?:bladzijde )?(\d+)$/.exec(heading.trim());
+  if (!match) continue;
+  const number = pages.length + 1;
+  const story = lines.filter(line => !line.trimStart().startsWith('#')).join('\n');
+  if (Number(match[1]) !== number || !story.trim()) {
+    throw Error('Controleer nummer en tekst van bladzijde ' + number + ' in story.txt');
+  }
+  pages.push(story);
+}
+if (pages.length !== expected) throw Error('Verwacht ' + expected + ' genummerde bladzijden in story.txt');
+module.exports = pages;

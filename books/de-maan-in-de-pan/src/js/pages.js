@@ -33,20 +33,20 @@ function ripple(page) {
 function spots(n) {
   const shot=shots[n], list=[];
   function add(w,x,y) {
-    list.push({act:w,w,lx:x,ly:y,hidden:n===17 || ['roos','mat'].includes(w),
+    list.push({act:w,w,lx:x,ly:y,hidden:n==='seekpage' || ['roos','mat'].includes(w),
       sound:w==='mus'?'tjit':'ping',anim:'a-wiggle',
       onTap:['pan','mok','maan'].includes(w)?ripple:undefined,
-      after:n===17?seekAfter:undefined});
+      after:n==='seekpage'?seekAfter:undefined});
   }
   if(shot.pip) add('pip',shot.pip[0],Math.max(58,shot.pip[1]-shot.pip[2]*132-40));
   if(shot.sky) add('maan',shot.sky[0],shot.sky[1]+shot.sky[2]+38);
-  if(shot.bird) add('mus',shot.bird[0],shot.bird[1]-(n===15? -100:81));
+  if(shot.bird) add('mus',shot.bird[0],shot.bird[1]+(shot.birdOffset ?? -81));
   for(const [w,v] of [['pan',shot.pan],['mok',shot.cup]]) {
     if(!v) continue;
     add(w,v[0],v[1]+(w==='pan'?115:155)*v[2]);
-    if(v[3]==='full' && !shot.sky) add('maan',v[0]+(n===8?75:0),v[1]-112*v[2]-22);
+    if(v[3]==='full' && !shot.sky) add('maan',v[0]+(shot.moonOffset ?? 0),v[1]-112*v[2]-22);
   }
-  if(n===1 || n===17) add('mat',519,616);
+  if(shot.mat) add('mat',519,616);
   add('roos',229,530);
   return list;
 }
@@ -56,9 +56,9 @@ const PAGES=[
   {kind:'van',...A('blue'),hotspots:[]},
   ...STORY.map((text,i)=>({num:i+1,text,scene:'draw',hotspots:spots(i+1),...A(Object.keys(ACCENTS)[i%6])})),
   {kind:'klaar',scene:'draw',text:'dat was het.\nde maan in de pan',cls:'klaar',...A('green'),
-   extraIn:'<button class="big-btn" data-nav="restart" type="button">weer!</button>',hotspots:spots(15)},
+   extraIn:'<button class="big-btn" data-nav="restart" type="button">weer!</button>',hotspots:spots('klaar')},
   {kind:'woorden',scene:'woorden',vb:'0 0 1000 420',...A('pink'),hotspots:[]},
-  {kind:'seekpage',scene:'draw',text:'zoek maar.\nwat is dat?',...A('orange'),hotspots:spots(17)}
+  {kind:'seekpage',scene:'draw',text:'zoek maar.\nwat is dat?',...A('orange'),hotspots:spots('seekpage')}
 ];
 PAGES.forEach((p) => { if (p.i === undefined) p.i = PAGES.indexOf(p); });
 
