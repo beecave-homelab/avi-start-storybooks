@@ -26,6 +26,14 @@ Pip wil de maan pakken. Eén tik op het water en de maan is weg! Wacht even tot 
 
 [**Lees de maan in de pan**](https://beecave-homelab.github.io/avi-start-storybooks/de-maan-in-de-pan.html)
 
+## wat zit in de zak?
+
+[<img src="docs/wat-zit-in-de-zak.svg" width="240" alt="Pip kijkt naar een rode zak op de mat">](https://beecave-homelab.github.io/avi-start-storybooks/wat-zit-in-de-zak.html)
+
+Hik! De zak springt op. Pip ziet een oor. Wie zou er in de zak zitten?
+
+[**Lees wat zit in de zak?**](https://beecave-homelab.github.io/avi-start-storybooks/wat-zit-in-de-zak.html)
+
 ## Zonder internet lezen of een boek delen
 
 Kies in de [boekenkast](https://beecave-homelab.github.io/avi-start-storybooks/) **download html**. Het hele boek zit in één bestand. Open het in je browser om zonder internet te lezen of stuur het door aan iemand anders.

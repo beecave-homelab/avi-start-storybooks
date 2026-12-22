@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#164e48">
+<title>wat zit in de zak?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="safe" aria-hidden="true"></div>
+  <div id="stage">
+    <output id="stars" aria-label="gevonden"></output>
+    <div id="tools">
+      <button class="rbtn" data-nav="home" aria-label="naar de voorkant" title="naar de voorkant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+      </button>
+      <button class="rbtn" data-nav="read" aria-label="voorlezen aan of uit" aria-pressed="false" title="voorlezen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+      </button>
+      <button class="rbtn" id="slow" aria-pressed="false" aria-label="langzaam voorlezen"><span>🐌</span></button>
+      <button class="rbtn" data-nav="mute" aria-label="geluid aan of uit" aria-pressed="false" title="geluid">
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+    </div>
+
+    <div id="book">
+      <div class="page slot left"></div>
+      <div class="page slot right"></div>
+      <div id="spine"></div>
+    </div>
+
+    <button class="arrow" data-nav="prev" aria-label="vorige bladzijde">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="arrow" data-nav="next" aria-label="volgende bladzijde">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div id="nav">
+      <div class="thumbs"><div class="thumbs-in" id="thumbs"></div></div>
+    </div>
+    <div id="pnum"></div>
+  </div>
+</div>
+
+<div id="nudge" role="dialog" aria-label="draai je scherm">
+  <div class="nudge-inner">
+    <div class="tablet-box">
+      <div class="tablet"><div class="tablet-screen" id="nudge-screen"></div></div>
+      <svg class="rotate-arrow" viewBox="0 0 100 100" fill="none" stroke="#ffcf4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M78 36A34 34 0 0 0 18 44"/><path d="M12 30l6 16 16-6"/></svg>
+    </div>
+    <h2>doe maar mee</h2>
+    <p>↶</p>
+    <button id="nudge-skip" class="ghost" type="button">naar het boek</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/art.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+## titel
+wat zit in de zak?
+
+## 1
+wat zit in de zak?
+hik!
+wat is dat?
+
+## 2
+## Pip hurkt bij de zak. Bij elke hik springt de zak omhoog.
+hik!
+hop!
+hop, zak, hop!
+
+## 3
+## De zak landt op de mat. Achter de zak steekt een poezenstaart uit.
+wat zit daar?
+een kat?
+
+## 4
+## Poes komt achter de zak vandaan.
+nee hoor!
+poes zit op de mat.
+
+## 5
+## Een veertje dwarrelt langs de zak.
+een mus dan?
+hik!
+
+## 6
+## De mus zit boven op de pet van Pip.
+nee!
+de mus zit op me!
+
+## 7
+## De opening van de zak wijkt een beetje uiteen.
+kom maar.
+toe maar.
+
+## 8
+## Eerst verschijnt één oor. Houd de snuit nog verborgen.
+een oor!
+wat een oor!
+
+## 9
+## Een tweede oor en twee roze neusgaten, de rest zit nog in de zak.
+en daar?
+wat is dat?
+hik!
+
+## 10
+## Een biggetje springt uit de zak en landt op schoot bij Pip.
+daar ben je!
+je zit op me!
+
+## 11
+## Pip doet een gek gezicht. Het biggetje schrikt even en lacht.
+ik weet wat!
+boe!
+
+## 12
+## Pip en het biggetje wachten. De zak blijft stil liggen.
+en?
+is de hik er weer?
+nee!
+
+## 13
+## Het biggetje kijkt op. Pip zegt ‘hik!’, het biggetje vraagt ‘pip?’ en Pip zegt weer ‘hik!’.
+hik!
+pip?
+hik!
