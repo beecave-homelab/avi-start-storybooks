@@ -21,7 +21,7 @@ function star5Path(ro, ri) {
 /* ---------- verlopen ---------- */
 function defs(u) {
   return `<defs>
-    <linearGradient id="${u}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141b3e"/><stop offset=".55" stop-color="#2b3a74"/><stop offset="1" stop-color="#5f6fb8"/></linearGradient>
+    <linearGradient id="${u}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#462340"/><stop offset=".55" stop-color="#994560"/><stop offset="1" stop-color="#ffab72"/></linearGradient>
     <radialGradient id="${u}-moon" cx=".42" cy=".38" r=".72"><stop offset="0" stop-color="#fff8da"/><stop offset=".65" stop-color="#ffe18c"/><stop offset="1" stop-color="#f5c352"/></radialGradient>
     <radialGradient id="${u}-glow"><stop offset="0" stop-color="#fff0b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/></radialGradient>
     <radialGradient id="${u}-neb"><stop offset="0" stop-color="#8a7ae0" stop-opacity=".32"/><stop offset="1" stop-color="#8a7ae0" stop-opacity="0"/></radialGradient>
@@ -61,7 +61,7 @@ function shootingStar(x = 850, y = 90, delay = 0, u) {
   return `<g transform="translate(${x} ${y})"><g class="shoot" style="animation-delay:${delay}s"><g transform="rotate(-30)"><line x1="0" y1="0" x2="110" y2="0" stroke="url(#${u}-shoot)" stroke-width="3" stroke-linecap="round"/><circle r="5" fill="#fff"/></g></g></g>`;
 }
 
-function cloud({ x, y, s = 1, act = 'wolk', op = .95, drift = true, c1 = '#b9c4ee', c2 = '#cfd7f7', c3 = '#e2e7fb' }) {
+function cloud({ x, y, s = 1, act = 'wolk', op = .95, drift = true, c1 = '#f4a987', c2 = '#ffc7a0', c3 = '#ffe1bf' }) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${drift ? 'cloud-drift' : ''}"><g class="anim-c" ${act ? `data-act="${act}"` : ''} opacity="${op}">
     <ellipse cx="-52" cy="8" rx="42" ry="24" fill="${c1}"/><ellipse cx="48" cy="10" rx="46" ry="24" fill="${c1}"/>
     <ellipse cx="0" cy="-14" rx="44" ry="32" fill="${c2}"/><ellipse cx="-10" cy="12" rx="60" ry="22" fill="${c1}"/>
