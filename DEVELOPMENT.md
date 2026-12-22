@@ -14,6 +14,8 @@ Set the reading size once for the book. Try the longest sentence and the fullest
 
 At each required screen size, wait for fonts to load and compare the computed font size of the rendered story words on every page at the same zoom. Check for local scaling too. Include story sentences on the final page. Fail the review if sizes differ or a sentence wraps, clips or overlaps the artwork. Record the size per viewport and identify any failing pages. Watch the animations in motion when comparing titles.
 
+Check the small layouts at 640×600 (narrow spread), 844×390 (landscape phone) and 360×640 (portrait phone after dismissing the rotation hint). The two moon books currently render at 13.4, 15.1 and 18.3 effective pixels respectively. These are regression measurements, not validated minimum sizes for beginning readers. Check that the active word has a visible outline as well as a colour change and keeps its dimensions.
+
 ## Start a book
 
 Agents must follow the `avi-start-storybook` skill for book work. See [AGENTS.md](AGENTS.md) for setup and review requirements.
