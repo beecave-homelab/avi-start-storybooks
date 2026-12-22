@@ -31,6 +31,6 @@
     <path fill="#ffdb80" d="M0-163Q9-118 50-114Q9-105 0-63Q-8-104-48-114Q-8-121 0-163"/>
     <rect x="-126" y="-262" width="252" height="65" rx="29" fill="#ff9060"/>
     <ellipse cy="-250" rx="112" ry="23" fill="#712c30"/>
-    <path d="M-109-225H105" stroke="#ffe2a3" stroke-width="7" stroke-dasharray="11 9"/></g></g></g><g transform="translate(522 271)" class="bubble" data-say="hik!"><g class="anim-c">
+    <path d="M-109-225H105" stroke="#ffe2a3" stroke-width="7" stroke-dasharray="11 9"/></g></g></g><g transform="translate(522 271)" class="bubble" data-speaker="" data-say="hik!"><g class="anim-c">
     <path d="M-30 24L-48 65 21 28" fill="#fffdf3"/><ellipse rx="80" ry="49" fill="#fffdf3"/>
     <text class="bub-t" text-anchor="middle" y="14" font-size="44" font-weight="900" fill="#762f37">hik!</text></g></g></svg>

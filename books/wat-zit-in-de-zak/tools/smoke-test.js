@@ -123,6 +123,13 @@ async function main() {
     record('the book has an even number of pages of at least 4', structure.pages >= 4 && structure.pages % 2 === 0, `${structure.pages} pages`);
     record('every page except the name page has a thumbnail', structure.thumbs === structure.pages - 1, `${structure.thumbs} thumbnails`);
 
+    const finale = await ev(`(() => {
+      const doc = new DOMParser().parseFromString(SCENES.draw('finale', PAGES.find(p => p.num === 13)), 'text/html');
+      return [...doc.querySelectorAll('.bubble')].map(b => [b.dataset.speaker, b.dataset.say]);
+    })()`);
+    record('Pip has both hiccups on page 13',
+      JSON.stringify(finale) === JSON.stringify([['pip','hik!'],['big','pip?'],['pip','hik!']]));
+
     // 2. walk through every spread: check the words as rendered, the layout, and tap everything
     const wordProblems = [];
     const layoutProblems = [];
@@ -220,7 +227,7 @@ async function main() {
     await session.send('Animation.enable');
     await session.send('Animation.setPlaybackRate', { playbackRate: 10 });
     const pages = await ev('PAGES.filter(p => p.text).map(p => p.i)');
-    for (const [width, height] of [[1600, 1000], [1024, 700], [768, 1024], [844, 390]]) {
+    for (const [width, height] of [[1600, 1000], [1024, 700], [768, 1024], [844, 390], [640, 600], [360, 640]]) {
       await session.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
       await sleep(400);
       const sizes = new Set(), problems = [];

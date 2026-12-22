@@ -115,8 +115,9 @@ function kitten(tailOnly) {
     <path d="M-12-66H12L0-53Z" fill="#ffafa3"/>`}</g></g>`;
 }
 
-function say(x,y,text) {
-  return `<g transform="translate(${x} ${y})" class="bubble" data-say="${text}"><g class="anim-c">
-    <path d="M-30 24L-48 65 21 28" fill="#fffdf3"/><ellipse rx="80" ry="49" fill="#fffdf3"/>
+function say(x,y,text,speaker='',tip=[-48,65]) {
+  const [dx,dy] = tip;
+  return `<g transform="translate(${x} ${y})" class="bubble" data-speaker="${speaker}" data-say="${text}"><g class="anim-c">
+    <path d="M-30 24L${dx} ${dy} 21 28" fill="#fffdf3"/><ellipse rx="80" ry="49" fill="#fffdf3"/>
     <text class="bub-t" text-anchor="middle" y="14" font-size="44" font-weight="900" fill="#762f37">${text}</text></g></g>`;
 }

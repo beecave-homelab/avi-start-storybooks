@@ -91,7 +91,7 @@ body.single .page.left { right: auto; }
   transition: background-color .18s, transform .18s;
 }
 .page .text .w:hover { background: #f1e7cf; }
-.page .text .w.lit { background: var(--accent); }
+.page .text .w.lit { background: var(--accent); outline: .065em solid currentColor; outline-offset: -.065em; }
 .page .pnum {
   position: absolute; right: 1.8em; bottom: .8em; font-family: 'Baloo 2', sans-serif; font-weight: 700;
   font-size: 1.9em; line-height: 1; color: #c7bead;
@@ -818,9 +818,10 @@ function kitten(tailOnly) {
     <path d="M-12-66H12L0-53Z" fill="#ffafa3"/>`}</g></g>`;
 }
 
-function say(x,y,text) {
-  return `<g transform="translate(${x} ${y})" class="bubble" data-say="${text}"><g class="anim-c">
-    <path d="M-30 24L-48 65 21 28" fill="#fffdf3"/><ellipse rx="80" ry="49" fill="#fffdf3"/>
+function say(x,y,text,speaker='',tip=[-48,65]) {
+  const [dx,dy] = tip;
+  return `<g transform="translate(${x} ${y})" class="bubble" data-speaker="${speaker}" data-say="${text}"><g class="anim-c">
+    <path d="M-30 24L${dx} ${dy} 21 28" fill="#fffdf3"/><ellipse rx="80" ry="49" fill="#fffdf3"/>
     <text class="bub-t" text-anchor="middle" y="14" font-size="44" font-weight="900" fill="#762f37">${text}</text></g></g>`;
 }
 
@@ -845,10 +846,10 @@ function cast(n) {
     add('zak',245,602,sack(267,554,.78,true));
     add('pip',351,154,pip(548,273,1.22,n===11||n===13?'wow':'happy',n===12?-12:8));
     add(null,0,0,pig(n===10?494:611,n===10?474:455,.91,n===11),'big');
-    if(n===11 || n===13) add(null,0,0,say(746,201,n===11?'boe!':'hik!'));
+    if(n===11 || n===13) add(null,0,0,say(746,201,n===11?'boe!':'hik!','pip',[-89,80]));
     if(n===13) {
-      add(null,0,0,say(800,374,'pip?'));
-      add(null,0,0,say(352,267,'hik!'));
+      add(null,0,0,say(800,374,'pip?','big',[-98,63]));
+      add(null,0,0,say(342,251,'hik!','pip',[120,69]));
     }
     if(n==='klaar') add('mus',786,275,mus({x:780,y:365,s:1.75,flip:true}));
   } else {

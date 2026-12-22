@@ -13,7 +13,7 @@ hop!
 hop, zak, hop!
 
 ## 3
-## De zak landt op de mat. Er steekt een poezenstaart achteruit.
+## De zak landt op de mat. Achter de zak steekt een poezenstaart uit.
 wat zit daar?
 een kat?
 
@@ -65,7 +65,7 @@ is de hik er weer?
 nee!
 
 ## 13
-## Het biggetje kijkt op. De eerste tekstballon komt van Pip, de tweede van het biggetje.
+## Het biggetje kijkt op. Pip zegt ‘hik!’, het biggetje vraagt ‘pip?’ en Pip zegt weer ‘hik!’.
 hik!
 pip?
 hik!

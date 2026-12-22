@@ -16,10 +16,10 @@ function cast(n) {
     add('zak',245,602,sack(267,554,.78,true));
     add('pip',351,154,pip(548,273,1.22,n===11||n===13?'wow':'happy',n===12?-12:8));
     add(null,0,0,pig(n===10?494:611,n===10?474:455,.91,n===11),'big');
-    if(n===11 || n===13) add(null,0,0,say(746,201,n===11?'boe!':'hik!'));
+    if(n===11 || n===13) add(null,0,0,say(746,201,n===11?'boe!':'hik!','pip',[-89,80]));
     if(n===13) {
-      add(null,0,0,say(800,374,'pip?'));
-      add(null,0,0,say(352,267,'hik!'));
+      add(null,0,0,say(800,374,'pip?','big',[-98,63]));
+      add(null,0,0,say(342,251,'hik!','pip',[120,69]));
     }
     if(n==='klaar') add('mus',786,275,mus({x:780,y:365,s:1.75,flip:true}));
   } else {
