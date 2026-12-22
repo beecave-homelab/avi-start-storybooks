@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 180 640 640"><defs>
-    <linearGradient id="shelf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141b3e"/><stop offset=".55" stop-color="#2b3a74"/><stop offset="1" stop-color="#5f6fb8"/></linearGradient>
+    <linearGradient id="shelf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#462340"/><stop offset=".55" stop-color="#994560"/><stop offset="1" stop-color="#ffab72"/></linearGradient>
     <radialGradient id="shelf-moon" cx=".42" cy=".38" r=".72"><stop offset="0" stop-color="#fff8da"/><stop offset=".65" stop-color="#ffe18c"/><stop offset="1" stop-color="#f5c352"/></radialGradient>
     <radialGradient id="shelf-glow"><stop offset="0" stop-color="#fff0b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/></radialGradient>
     <radialGradient id="shelf-neb"><stop offset="0" stop-color="#8a7ae0" stop-opacity=".32"/><stop offset="1" stop-color="#8a7ae0" stop-opacity="0"/></radialGradient>

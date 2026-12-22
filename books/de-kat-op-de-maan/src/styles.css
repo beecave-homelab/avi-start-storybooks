@@ -73,22 +73,15 @@ body.single .page.left { right: auto; }
 .page .bar { height: 1.4em; border-radius: .7em; background: var(--accent); margin: 1.5em 0 1.2em; }
 .page .text {
   height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .1em;
-  padding: 0 .3em; font-weight: 800; font-size: 4.3em; line-height: 1.22; letter-spacing: .01em; text-transform: lowercase;
+  padding: 0 .3em; font-weight: 800; font-size: var(--story-size); line-height: 1.22; letter-spacing: .01em; text-transform: lowercase;
 }
-.page .text.xl { font-size: 5.4em; }
-.page .text.l { font-size: 5em; }
-.page .text.mid { font-size: 3.8em; }
-.page .text.small { font-size: 3.4em; }
-.page .text.xs { font-size: 3em; }
-.page .text.xxs { font-size: 2.7em; }
-.page .text.xxxs { font-size: 2.4em; }
 .page .text .line { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .6em; }
 .page .text .w {
   display: inline-block; padding: 0 .18em .1em; border-radius: .28em; cursor: pointer;
   transition: background-color .18s, transform .18s;
 }
 .page .text .w:hover { background: #f1e7cf; }
-.page .text .w.lit { background: var(--accent); transform: scale(1.1); }
+.page .text .w.lit { background: var(--accent); }
 .page .pnum {
   position: absolute; right: 1.8em; bottom: .8em; font-family: 'Baloo 2', sans-serif; font-weight: 700;
   font-size: 1.9em; line-height: 1; color: #c7bead;
@@ -142,7 +135,7 @@ body.reading .page .text .w { cursor: default; }
 .page.van .lvl { font-size: 1.6em; font-weight: 800; color: #9a907e; letter-spacing: .05em; }
 
 /* klaar-pagina */
-.page .text.klaar { font-size: 3.2em; gap: .45em; }
+.page .text.klaar { gap: .45em; }
 .big-btn svg { width: 1em; height: 1em; margin-right: .15em; vertical-align: -.12em; }
 .big-btn {
   font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: .8em; line-height: 1; padding: .3em .9em .22em;
@@ -164,7 +157,6 @@ body.reading .page .text .w { cursor: default; }
 
 /* kijk goed-pagina */
 .page.seekpage { grid-template-rows: 1fr auto auto auto; }
-.page.seekpage .text { height: 190px; font-size: 4.4em; }
 .page .seekbar {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .2em .4em; min-height: 3.4em;
   font-size: 1.8em; font-weight: 800; margin-top: .2em;
