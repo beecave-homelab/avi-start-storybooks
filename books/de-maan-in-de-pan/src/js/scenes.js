@@ -3,10 +3,10 @@
 function garden(u,seed) {
   return defs(u)+skyBase(u)+starField(seed,{n:42,maxY:385})+
     cloud({x:110,y:190,s:.85,act:''})+cloud({x:869,y:266,s:.75,act:''})+
-    `<path fill="#196372" d="M0 368Q270 188 591 388T1000 296V710H0Z"/>
-    <path fill="#124959" d="M0 415Q154 300 422 429T1000 366V710H0Z"/>
-    <path fill="#31887f" d="M0 496Q460 397 1000 469V710H0Z"/>`+
-    Array.from({length:24},(_,i)=>`<path d="M${(i*179)%1000} ${492+i*9}q8-30 20-30l-7 27 24-19-9 24Z" fill="#61b795" opacity=".58"/>`).join('');
+    `<path fill="#345654" d="M0 368Q270 188 591 388T1000 296V710H0Z"/>
+    <path fill="#163f41" d="M0 415Q154 300 422 429T1000 366V710H0Z"/>
+    <path fill="#24786b" d="M0 496Q460 397 1000 469V710H0Z"/>`+
+    Array.from({length:24},(_,i)=>`<path d="M${(i*179)%1000} ${492+i*9}q8-30 20-30l-7 27 24-19-9 24Z" fill="#87c599" opacity=".58"/>`).join('');
 }
 
 // Elke regel bepaalt de uitsnede, de blik van Pip en wat het water laat zien.

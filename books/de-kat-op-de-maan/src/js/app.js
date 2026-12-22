@@ -62,27 +62,6 @@ function wordSpans(line, p) {
     return `<span class="w" data-w="${cleanWord(w)}"${hs ? ` data-act="${hs.act}"` : ''}>${w}</span>`;
   }).join(' ');
 }
-/* tekstgrootte per bladzijde: de grootste letter waarop elke zin op één regel past (echt gemeten) */
-const FONT_TIERS = [54, 50, 46, 43, 38, 34, 30, 27];
-const TIER_NAMES = ['xl', 'l', '', 'mid', 'small', 'xs', 'xxs', 'xxxs'];
-const measCtx = (() => { try { return document.createElement('canvas').getContext('2d'); } catch (e) { return null; } })();
-function lineWidth(line, fs) {
-  const words = line.split(' ').filter(Boolean);
-  if (measCtx) {
-    measCtx.font = `800 ${fs}px Nunito, 'Trebuchet MS', Verdana, sans-serif`;
-    // letters + tikkingsrand per woord (.36em) + tussenruimte (.6em)
-    return measCtx.measureText(line).width * 1.02 + (words.length - 1) * 0.6 * fs + words.length * 0.36 * fs;
-  }
-  return words.join('').length * 0.58 * fs + (words.length - 1) * 0.6 * fs;
-}
-function textTier(p) {
-  if (p.cls === 'klaar') return '';
-  const avail = S.pageW - 52;
-  const lines = p.text.split('\n');
-  const maxFs = lines.length >= 3 ? 48 : 54; // drie regel tekst moet ook in de hoogte passen
-  const i = FONT_TIERS.findIndex((fs) => fs <= maxFs && lines.every((l) => lineWidth(l, fs) <= avail));
-  return TIER_NAMES[i < 0 ? 4 : i];
-}
 function pageInner(idx) {
   const p = PAGES[idx], u = newUid(`p${idx}_`);
   if (p.kind === 'cover') {
@@ -107,13 +86,12 @@ function pageInner(idx) {
       <div class="chips">${WORDLIST.map((w) => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div>`;
   }
   const lines = p.text.split('\n');
-  const tier = textTier(p);
   let extra = p.extra || '';
   if (p.kind === 'seekpage') {
     extra = `<div class="seekbar">${SEEK_WORDS.map((s) => `<button class="seekslot" type="button" data-w="${s.w}" data-act="${s.act}">${s.w}</button>`).join('')}<span class="count">0 / ${SEEK_WORDS.length}</span></div>`;
   }
   return `<div class="illus">${svgFor(p, u, true)}</div><div class="bar"></div>
-    <div class="text ${tier} ${p.cls || ''}">${lines.map((l) => `<div class="line">${wordSpans(l, p)}</div>`).join('')}${p.extraIn || ''}</div>
+    <div class="text ${p.cls || ''}">${lines.map((l) => `<div class="line">${wordSpans(l, p)}</div>`).join('')}${p.extraIn || ''}</div>
     ${extra}${p.num ? `<div class="pnum">${p.num}</div>` : ''}`;
 }
 function styleVars(idx) { return `--accent:${PAGES[idx].accent};--accent-ink:${PAGES[idx].accentInk}`; }
@@ -159,13 +137,13 @@ function layout() {
   const insT = parseFloat(sf.paddingTop) || 0, insB = parseFloat(sf.paddingBottom) || 0;
   const insL = parseFloat(sf.paddingLeft) || 0, insR = parseFloat(sf.paddingRight) || 0;
   const vw = Math.max(320, r.width - insL - insR), vh = Math.max(240, r.height - insT - insB);
-  const s = vh / LH, W = vw / s;
+  const s = Math.min(vh / LH, vw / 640), W = vw / s;
   const portrait = vh > vw;
   const single = S.forceSingle || (portrait && S.override) || (!portrait && vh < 520 && vw < 1100);
   document.body.classList.toggle('portrait', portrait && !S.override);
   const mode = single ? 'single' : 'spread';
   const changed = mode !== S.mode;
-  if (changed) { // positie mee laten bewegen bij wisselen van modus
+  if (changed && S.ready) { // positie mee laten bewegen bij wisselen van modus
     if (mode === 'single') S.pos = FLAT.indexOf(S.spread === 0 ? 0 : SPREADS[S.spread][0]);
     else S.spread = Math.max(0, spreadOf(FLAT[S.pos]));
   }
@@ -190,13 +168,15 @@ function layout() {
     btnPrev.style.cssText = `left:${Math.max(8, bookLeft - ARROW - ARROW_GAP)}px;top:${cy}px;bottom:auto;right:auto`;
     btnNext.style.cssText = `left:${Math.min(W - ARROW - 8, bookLeft + bookW + ARROW_GAP)}px;top:${cy}px;bottom:auto;right:auto`;
   } else {
-    const pageH = LH - TOPBAR - NAV_H - 24;
+    const pageH = Math.min(LH - TOPBAR - NAV_H - 24, (W - 48) / PAGE_MIN_AR);
     const pageW = clamp(pageH * 0.92, 360, Math.max(360, W - 48));
     S.pageW = Math.floor(pageW); S.pageH = Math.floor(pageH);
-    book.style.cssText = `left:${Math.floor((W - S.pageW) / 2)}px;top:${TOPBAR + 12}px;width:${S.pageW}px;height:${S.pageH}px`;
+    book.style.cssText = `left:${Math.floor((W - S.pageW) / 2)}px;top:${TOPBAR + 12 + (LH - TOPBAR - NAV_H - 24 - pageH) / 2}px;width:${S.pageW}px;height:${S.pageH}px`;
     btnPrev.style.cssText = 'left:2em;bottom:2.6em;top:auto;right:auto';
     btnNext.style.cssText = 'right:2em;bottom:2.6em;top:auto;left:auto';
   }
+  // Eén leesmaat voor alle bladzijden, ook bij draaien van het scherm.
+  stage.style.setProperty('--story-size', Math.min(42, S.pageW * .055) + 'px');
   for (const slot of [leftSlot, rightSlot]) { slot.style.width = S.pageW + 'px'; slot.style.height = S.pageH + 'px'; }
   if (changed && S.ready) { S.busy = false; $$('.turner', book).forEach((t) => t.remove()); book.getAnimations().forEach((a) => a.cancel()); render(); }
   else if (!changed && S.ready && Math.abs(S.pageW - oldW) > 2) { stopRead(); S.busy = false; $$('.turner', book).forEach((t) => t.remove()); book.getAnimations().forEach((a) => a.cancel()); render(); if (S.autoRead) readAloud(); }
@@ -511,7 +491,7 @@ function init() {
   btnNext.classList.add('hint');
   S.ready = true;
   if (S.freeze && !isNaN(p0)) setTimeout(() => turn(parseInt(params.get('dir'), 10) || 1), 300);
-  // zodra de letters geladen zijn, nog eens meten (tekstgroottes)
+  // Laad de boekletters vooraf.
   if (document.fonts && document.fonts.load) {
     Promise.all(['800 43px Nunito', '800 72px "Baloo 2"', '700 34px "Baloo 2"'].map((f) => document.fonts.load(f)))
       .catch(() => null)

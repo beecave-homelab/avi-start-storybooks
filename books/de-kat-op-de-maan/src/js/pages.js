@@ -124,7 +124,7 @@ const PAGES = [
   { i: 2, num: 1, scene: 'roof', text: 'dit is poes.\npoes zit op het dak.', ...A('yellow'), hotspots: [
     { act: 'cat', w: 'poes', lx: 612, ly: 150, sound: 'meow' },
     { act: 'dak', w: 'dak', lx: 480, ly: 470, sound: 'boing', anim: 'a-wiggle' },
-    { act: 'raam', w: 'raam', lx: 790, ly: 548, onTap: ACT.win },
+    { act: 'raam', w: 'raam', lx: 727, ly: 548, onTap: ACT.win },
     { act: 'hek', w: 'hek', lx: 250, ly: 652, hidden: true, sound: 'knock', anim: 'a-wiggle' },
     { act: 'roos', w: 'roos', lx: 430, ly: 616, hidden: true, sound: 'ping', anim: 'a-wiggle' },
     { act: 'mus', w: 'mus', lx: 262, ly: 486, hidden: true, sound: 'tjit' },
@@ -134,7 +134,7 @@ const PAGES = [
     { act: 'maan', w: 'maan', lx: 700, ly: 395, sound: 'chime', anim: 'a-glow' },
     { act: 'cat', w: 'poes', lx: 395, ly: 335, sound: 'meow' },
     { act: 'zon', w: 'zon', lx: 420, ly: 540, onTap: ACT.zon },
-    { act: 'zee', w: 'zee', lx: 800, ly: 660, onTap: ACT.zee },
+    { act: 'zee', w: 'zee', lx: 740, ly: 660, onTap: ACT.zee },
     { act: 'boot', w: 'boot', lx: 330, ly: 652, hidden: true, sound: 'boing' },
   ] },
 

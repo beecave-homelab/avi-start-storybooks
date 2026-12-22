@@ -1,0 +1,24 @@
+name: Boeken testen
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  books:
+    name: Leesregels en browsercontroles
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/publish.py
+      - name: Controleer alle gebouwde boeken
+        run: |
+          export CHROME="$(command -v google-chrome)"
+          for manifest in books/*/publish.json; do
+            node "$(dirname "$manifest")/tools/smoke-test.js"
+          done

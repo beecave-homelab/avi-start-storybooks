@@ -186,8 +186,15 @@ async function main() {
     await click('.thumb:last-child', 900);
     record('the last thumbnail opens the last page', await ev(`(${VISIBLE_PAGES}).some((p) => +p.dataset.idx === PAGES.length - 1)`));
     await click('[data-nav="read"]', 500);
-    record('the read-aloud button switches on', await ev(`document.querySelector('[data-nav="read"]').classList.contains('on')`));
-    await click('[data-nav="read"]', 200);
+    if (await ev('!!TTS.voice')) {
+      record('the read-aloud button switches on', await ev(`document.querySelector('[data-nav="read"]').classList.contains('on')`));
+      await click('[data-nav="read"]', 200);
+    } else {
+      record('no local Dutch voice: message shown and read-aloud stays off', await ev(`
+        document.querySelector('#toast.show')?.textContent.includes('voorlezen gaat niet') &&
+        document.querySelector('[data-nav="read"]').getAttribute('aria-pressed') === 'false'
+      `));
+    }
     await click('[data-nav="mute"]', 200);
     record('the sound button switches sound off', await ev(`document.querySelector('[data-nav="mute"]').classList.contains('muted')`));
     await click('[data-nav="mute"]', 200);
@@ -207,6 +214,47 @@ async function main() {
     await session.send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
     await sleep(800);
     record('landscape restores the two-page spread', await ev(`document.body.classList.contains('spread') && !document.body.classList.contains('portrait')`));
+
+    // Compare settled word boxes across actual page turns, including ancestor scaling.
+    await session.send('Animation.enable');
+    await session.send('Animation.setPlaybackRate', { playbackRate: 10 });
+    const pages = await ev('PAGES.filter(p => p.text).map(p => p.i)');
+    for (const [width, height] of [[1600, 1000], [1024, 700], [768, 1024], [844, 390], [390, 844], [1024, 768]]) {
+      await session.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      await sleep(400);
+      const sizes = new Set(), problems = [];
+      for (const idx of pages) {
+        const target = `.thumb[data-idx="${idx}"]`;
+        await click(target, 150);
+        // Single-page turns also use a timer independent of animation playback rate.
+        for (let retry = 0; retry < 40; retry++) {
+          if (await ev(`!!document.querySelector('${target}.cur')`)) break;
+          await sleep(50);
+        }
+        const result = await ev(`(async () => {
+          await document.fonts.ready;
+          const page = ${VISIBLE_PAGES}.find(p => +p.dataset.idx === ${idx});
+          const panel = page?.querySelector('.text');
+          if (!panel) return null;
+          const rect = panel.getBoundingClientRect();
+          const words = [...panel.querySelectorAll('.line .w')];
+          const fits = [...panel.querySelectorAll('.line')].every(line =>
+            line.offsetHeight < parseFloat(getComputedStyle(line).fontSize) * 1.6);
+          return words.map(word => {
+            const box = word.getBoundingClientRect();
+            const style = getComputedStyle(word);
+            const size = parseFloat(style.fontSize) * box.height /
+              (parseFloat(style.lineHeight) + parseFloat(style.paddingBottom));
+            return fits && box.left >= rect.left - 1 && box.right <= rect.right + 1 &&
+              box.top >= rect.top - 1 && box.bottom <= rect.bottom + 1 ? size.toFixed(1) : null;
+          });
+        })()`);
+        if (!result?.length || result.includes(null)) problems.push(idx);
+        else result.forEach(size => sizes.add(size));
+      }
+      record(`uniform unwrapped sentences at ${width}x${height}`, sizes.size === 1 && !problems.length,
+        `effective px ${[...sizes]}, problem pages [${problems}]`);
+    }
 
     record('no JavaScript error occurred', session.errors.length === 0, session.errors.slice(0, 3).map((e) => String(e).split('\n')[0]).join(' | '));
   } catch (error) {

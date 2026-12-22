@@ -19,6 +19,10 @@ Read the skill’s reading rules and lessons before drafting. Use its starter ki
 3. Run `python3 scripts/avi_check.py books/<title>/story.txt`. Rewrite failing lines. Change the profile only for an explicit pedagogical reason and cover the change with tests.
 4. Share the complete draft, distinct word count, longest word and check result for review before illustration unless the user requested end-to-end delivery.
 
+## Book style
+
+Use one effective font size for all story sentences throughout each book at a given viewport and zoom. Never fit text by resizing individual pages, lines or words. Give each book its own colour palette and animation style. Before illustrating, compare both with existing titles. Follow the [style checks](DEVELOPMENT.md#book-style) before delivery and report the results in the PR.
+
 ## Implementation and verification
 
 Use inline SVG and local assets. Keep navigation keyboard and touch accessible. Make narration optional and preserve reading and navigation when no Dutch voice is available. Compare rendered and spoken text with the reviewed draft, including hints, labels and discoveries.

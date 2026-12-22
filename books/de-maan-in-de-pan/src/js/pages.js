@@ -1,7 +1,7 @@
 'use strict';
 const ACCENTS = {
-  yellow: ['#f7c948', '#a86a00'], orange: ['#f2994a', '#b4531a'], green: ['#8fd17a', '#2f7d3a'],
-  blue: ['#74c7ff', '#1f5f9e'], pink: ['#ff9db5', '#c23b5e'], purple: ['#c3a6ff', '#6a3fb5'],
+  yellow: ['#ffc078', '#883d18'], orange: ['#ff956e', '#8f3618'], green: ['#8ad9ad', '#195b46'],
+  blue: ['#75dacf', '#125c5b'], pink: ['#ffaa96', '#893546'], purple: ['#e9a5bc', '#77304f'],
 };
 const A = (k) => ({ accent: ACCENTS[k][0], accentInk: ACCENTS[k][1] });
 
@@ -34,7 +34,7 @@ function spots(n) {
   const shot=shots[n], list=[];
   function add(w,x,y) {
     list.push({act:w,w,lx:x,ly:y,hidden:n==='seekpage' || ['roos','mat'].includes(w),
-      sound:w==='mus'?'tjit':'ping',anim:'a-wiggle',
+      sound:w==='mus'?'tjit':'ping',anim:'a-bob',
       onTap:['pan','mok','maan'].includes(w)?ripple:undefined,
       after:n==='seekpage'?seekAfter:undefined});
   }
