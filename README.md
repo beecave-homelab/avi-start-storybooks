@@ -34,6 +34,14 @@ Hik! De zak springt op. Pip ziet een oor. Wie zou er in de zak zitten?
 
 [**Lees wat zit in de zak?**](https://beecave-homelab.github.io/avi-start-storybooks/wat-zit-in-de-zak.html)
 
+## pim met de pet
+
+[<img src="docs/pim-met-de-pet.svg" width="240" alt="Molletje Pim met een rode pet met een gele ster">](https://beecave-homelab.github.io/avi-start-storybooks/pim-met-de-pet.html)
+
+Pet op en niemand ziet je meer. Denkt Pim. Maar hoe weet Kip dan wie er van de koek eet?
+
+[**Lees pim met de pet**](https://beecave-homelab.github.io/avi-start-storybooks/pim-met-de-pet.html)
+
 ## Zonder internet lezen of een boek delen
 
 Kies in de [boekenkast](https://beecave-homelab.github.io/avi-start-storybooks/) **download html**. Het hele boek zit in één bestand. Open het in je browser om zonder internet te lezen of stuur het door aan iemand anders.
