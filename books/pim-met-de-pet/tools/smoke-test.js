@@ -203,6 +203,22 @@ async function main() {
     await click('[data-nav="home"]', 900);
     record('the home button returns to the cover', await ev(`(${VISIBLE_PAGES}).some((p) => p.dataset.idx === '0')`));
 
+    await click('.thumb[data-idx="2"]', 1200);
+    record('active word changes colour and has an outline without resizing', await ev(`(async () => {
+      const word = document.querySelector('.page.slot.story .text .w');
+      const before = word.getBoundingClientRect();
+      const background = getComputedStyle(word).backgroundColor;
+      word.click();
+      await new Promise(resolve => setTimeout(resolve, 250));
+      const style = getComputedStyle(word);
+      const after = word.getBoundingClientRect();
+      return style.backgroundColor !== background && style.outlineStyle === 'solid' &&
+        parseFloat(style.outlineWidth) > 0 && before.width === after.width && before.height === after.height;
+    })()`));
+    await click('.thumb[data-idx="15"]', 1200);
+    await click('[data-nav="restart"]', 1200);
+    record('restart returns to the cover', await ev(`!!document.querySelector('.page.slot.cover')`));
+
     // 4. portrait: rotate hint, then one page per view
     await session.send('Emulation.setDeviceMetricsOverride', { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true });
     await sleep(800);
@@ -221,7 +237,7 @@ async function main() {
     await session.send('Animation.enable');
     await session.send('Animation.setPlaybackRate', { playbackRate: 10 });
     const pages = await ev('PAGES.filter(p => p.text).map(p => p.i)');
-    for (const [width, height] of [[1600, 1000], [1024, 700], [768, 1024], [844, 390]]) {
+    for (const [width, height] of [[1600, 1000], [1024, 700], [768, 1024], [844, 390], [640, 600], [360, 640]]) {
       await session.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
       await sleep(400);
       const sizes = new Set(), problems = [];

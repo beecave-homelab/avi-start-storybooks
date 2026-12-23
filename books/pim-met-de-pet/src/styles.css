@@ -81,7 +81,7 @@ body.single .page.left { right: auto; }
   transition: background-color .18s, transform .18s;
 }
 .page .text .w:hover { background: #f1e7cf; }
-.page .text .w.lit { background: var(--accent); }
+.page .text .w.lit { background: var(--accent); outline: .065em solid currentColor; outline-offset: -.065em; }
 .page .pnum {
   position: absolute; right: 1.8em; bottom: .8em; font-family: 'Baloo 2', sans-serif; font-weight: 700;
   font-size: 1.9em; line-height: 1; color: #c7bead;

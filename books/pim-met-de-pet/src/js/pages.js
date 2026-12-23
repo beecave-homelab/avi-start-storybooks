@@ -28,7 +28,9 @@ const lines = [
   "daar ben je, kip!\nen daar is mus!\nmaar waar is de pet?"
 ];
 function targets(n,hidden=false) {
-  const items=[['pim',n===3?490:334,650],['pet',n===1?661:n===13?544:n===12?227:331,n===1?380:n===13?310:n===12?221:112]];
+  const {x,hatX,hatY}=pose(n);
+  const label = n===12 ? [hatX-113,hatY+62] : n===13 ? [hatX-126,hatY-73] : [hatX,hatY-164];
+  const items=[['pim',x,650],['pet',...label]];
   if(n>=4 && n<=7 || n>=11) items.push(['kip',790,628]);
   if(n>=4 && n<=6 || hidden) items.push(['koek',547,654]);
   if(n>=8 && n!==10) items.push(['mus',676,100],['tak',799,335]);
@@ -39,11 +41,12 @@ const PAGES=[
   {kind:'cover',scene:'cover',vb:'0 0 640 860',par:'xMidYMid meet',title:['pim met','de pet'],hotspots:targets(1).map(h=>({...h,noLabel:true}))},
   {kind:'van',hotspots:[]},
   ...lines.map((text,i)=>({num:i+1,text,scene:'meadow',hotspots:targets(i+1)})),
-  {kind:'klaar',cls:'klaar',text:'dat was het.\npim met de pet.',scene:'meadow',hotspots:targets(14)},
+  {kind:'klaar',cls:'klaar',text:'dat was het.\npim met de pet.',scene:'meadow',
+    extraIn:'<button class="big-btn" data-nav="restart" type="button">weer!</button>',hotspots:targets(14)},
   {kind:'woorden',scene:'woorden',vb:'0 0 1000 420',hotspots:[]},
   {kind:'seekpage',scene:'meadow',text:'zoek maar.\nwat is dat?',hotspots:targets(14,true)}
 ];
-PAGES.forEach((p,i)=>Object.assign(p,{i,par:'xMidYMax meet',accent:'#ff855e',accentInk:'#903223'}));
+PAGES.forEach((p,i)=>Object.assign(p,{i,par:p.par || 'xMidYMax meet',accent:'#ff855e',accentInk:'#903223'}));
 const WORDLIST = Array.from(new Set(
   PAGES.filter((p) => p.num).flatMap((p) => p.text.replace(/\n/g, ' ').split(' ').map(cleanWord))
 )).filter(Boolean).sort((a, b) => a.localeCompare(b, 'nl'));
