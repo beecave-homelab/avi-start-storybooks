@@ -1,0 +1,63 @@
+## titel
+pim met de pet
+
+## bladzijde 1
+dit is pim.
+wat is dat?
+
+## bladzijde 2
+een pet!
+pim zet de pet op.
+
+## bladzijde 3
+waar is pim?
+zoek me maar!
+
+## bladzijde 4
+daar is kip.
+kip eet een koek.
+
+## bladzijde 5
+hap!
+een hap van de koek!
+
+## bladzijde 6
+hee, pim!
+ook een hap?
+
+## bladzijde 7
+hoe kan dat?
+de pet is op!
+
+## bladzijde 8
+daar is mus.
+mus zit op een tak.
+
+## bladzijde 9
+boe!
+hee, pim!
+
+## bladzijde 10
+een ruk aan de pet!
+te ver!
+
+## bladzijde 11
+waar is kip?
+waar is mus?
+
+## bladzijde 12
+boe!
+boe!
+
+## bladzijde 13
+daar ben je, kip!
+en daar is mus!
+maar waar is de pet?
+
+## woordjes
+pim
+pet
+kip
+koek
+mus
+tak
