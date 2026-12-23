@@ -434,6 +434,8 @@ stage.addEventListener('contextmenu', (e) => e.preventDefault());
 /* toetsenbord */
 document.addEventListener('keydown', (e) => {
   if (e.target.isContentEditable) return;
+  // Laat de spatiebalk de knop met toetsenbordfocus activeren.
+  if (e.key === ' ' && e.target.closest?.('button')) return;
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); turn(1); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
   else if (e.key === 'Home') { e.preventDefault(); jumpTo(0); }

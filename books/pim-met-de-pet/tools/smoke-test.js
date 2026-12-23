@@ -203,7 +203,23 @@ async function main() {
     await click('[data-nav="home"]', 900);
     record('the home button returns to the cover', await ev(`(${VISIBLE_PAGES}).some((p) => p.dataset.idx === '0')`));
 
-    await click('.thumb[data-idx="2"]', 1200);
+    const pressSpace = async () => {
+      for (const type of ['rawKeyDown', 'keyUp']) {
+        await session.send('Input.dispatchKeyEvent', {
+          type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32,
+        });
+      }
+      await sleep(1200);
+    };
+    await ev(`document.querySelector('[data-nav="mute"]').focus()`);
+    await pressSpace();
+    record('Space activates the focused mute button without leaving the cover', await ev(`
+      !!document.querySelector('[data-nav="mute"].muted') && !!document.querySelector('.page.slot.cover')
+    `));
+    await click('[data-nav="mute"]', 200);
+    await ev('document.activeElement.blur()');
+    await pressSpace();
+    record('Space outside a button turns the page', await ev(`!!document.querySelector('.page.slot[data-idx="2"]')`));
     record('active word changes colour and has an outline without resizing', await ev(`(async () => {
       const word = document.querySelector('.page.slot.story .text .w');
       const before = word.getBoundingClientRect();
