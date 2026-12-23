@@ -249,6 +249,26 @@ async function main() {
         `effective px ${[...sizes]}, problem pages [${problems}]`);
     }
 
+    const vocab = await ev("PAGES.find(p => p.kind === 'woorden').i");
+    for (const [width, height] of [[640, 600], [844, 390], [360, 640], [1600, 1000]]) {
+      await session.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      await sleep(400);
+      await click(`.thumb[data-idx="${vocab}"]`, 1200);
+      const reachable = await ev(`(() => {
+        const panel = document.querySelector('.page.slot.woorden .chips');
+        if (!panel || panel.children.length !== WORDLIST.length) return false;
+        const bounds = panel.getBoundingClientRect();
+        return [...panel.children].every(button => {
+          const r = button.getBoundingClientRect();
+          return r.top >= bounds.top - 1 && r.bottom <= bounds.bottom + 1 &&
+            r.left >= bounds.left - 1 && r.right <= bounds.right + 1 &&
+            button.scrollWidth <= button.clientWidth && button.scrollHeight <= button.clientHeight &&
+            document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === button;
+        });
+      })()`);
+      record(`all vocabulary buttons fit and can be tapped at ${width}x${height}`, reachable);
+    }
+
     record('no JavaScript error occurred', session.errors.length === 0, session.errors.slice(0, 3).map((e) => String(e).split('\n')[0]).join(' | '));
   } catch (error) {
     record('the test itself ran to the end', false, error.message);

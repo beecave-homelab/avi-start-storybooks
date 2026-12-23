@@ -160,14 +160,17 @@ body.reading .page .text .w { cursor: default; }
 .big-btn:active { transform: translateY(.08em); box-shadow: 0 .06em 0 var(--accent-ink); }
 
 /* woordjes-pagina */
-.page.woorden { grid-template-rows: 34% 1fr; padding: 2em; }
-.page .chips { margin-top: 1.4em; display: flex; flex-wrap: wrap; gap: .6em; align-content: flex-start; justify-content: center; overflow: hidden; }
+.page.woorden { grid-template-rows: 26% minmax(0, 1fr); padding: 2em; }
+.page .chips {
+  margin-top: 1.4em; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr); gap: .6em; container-type: inline-size;
+}
 .chip {
-  font-weight: 800; font-size: 2.7em; line-height: 1; padding: .38em .6em .28em; border-radius: .55em; text-transform: lowercase;
+  font-weight: 800; font-size: min(2.7em, 6cqw); line-height: 1; padding: 0; border-radius: .55em; text-transform: lowercase;
   background: #fff; border: .12em solid #eadfc8; color: var(--ink); cursor: pointer; transition: transform .15s, background-color .15s;
 }
 .chip:hover { border-color: var(--accent); }
-.chip.lit { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: scale(1.12); }
+.chip.lit { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
 /* kijk goed-pagina */
 .page.seekpage { grid-template-rows: 1fr auto auto auto; }
