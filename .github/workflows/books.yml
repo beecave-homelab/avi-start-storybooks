@@ -16,7 +16,13 @@ jobs:
           node-version: 22
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/publish.py
-      - run: git diff --exit-code -- docs
+      - name: Controleer of alle gebouwde bestanden in docs zijn vastgelegd
+        run: |
+          changes=$(git status --porcelain -- docs)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            exit 1
+          fi
       - name: Controleer alle gebouwde boeken
         run: |
           export CHROME="$(command -v google-chrome)"

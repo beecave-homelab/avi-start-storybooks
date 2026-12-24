@@ -99,14 +99,17 @@ class TestPackValidation(unittest.TestCase):
         with (
             patch("generate_openai_clips.ROOT", self.folder.parents[1]),
             patch("generate_openai_clips.synthesize") as request,
+            patch("builtins.print") as log,
         ):
             args = ["generate", BOOK, "--only-missing"]
             with patch.object(sys, "argv", args + ["--ids", "pet"]):
                 generate()
             self.assertTrue(old.exists())
+            log.assert_not_called()
             with patch.object(sys, "argv", args):
                 generate()
             request.assert_not_called()
+            log.assert_called_once_with(f"{BOOK}/{key}: removed retired clip", flush=True)
         self.assertFalse(old.exists())
         validate(BOOK, self.folder)
 
@@ -119,10 +122,11 @@ class TestPackValidation(unittest.TestCase):
         with (
             patch("generate_openai_clips.ROOT", self.folder.parents[1]),
             patch.object(sys, "argv", ["generate", BOOK, "--only-missing"]),
-            patch("sys.stderr"),
+            patch("sys.stderr") as stderr,
             self.assertRaises(SystemExit),
         ):
             generate()
+        stderr.write.assert_called_once_with(f"{BOOK}: refusing to remove modified recording {old.name}\n")
         self.assertEqual(old.read_bytes(), b"local edit")
         self.assertIn(key, json.loads(self.manifest_path.read_text())["clips"])
 

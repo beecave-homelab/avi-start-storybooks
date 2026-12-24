@@ -192,7 +192,7 @@ async function main() {
     record('the last thumbnail opens the last page', await ev(`(${VISIBLE_PAGES}).some((p) => +p.dataset.idx === PAGES.length - 1)`));
     await click('[data-nav="read"]', 500);
     if (await ev('TTS.recorded')) {
-      record('narration playback advances after a click', await ev('TTS.audio?.currentTime > 0'));
+      record('narration playback advances after a click', await ev('TTS.audio?.currentTime > 0 && !TTS.audio.paused'));
       record('the read-aloud button switches on', await ev(`document.querySelector('[data-nav="read"]').classList.contains('on')`));
       await click('[data-nav="read"]', 200);
     } else {

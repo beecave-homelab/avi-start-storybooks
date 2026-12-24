@@ -89,12 +89,13 @@ def generate_book(book, ids, only_missing, api_key, recordings):
         for key in retired:
             name = clip_filename(key)
             if name in active_files or os.path.basename(name) != name or clips[key].get("file") != name:
-                raise ValueError(f"{book}: invalid retired clip filename")
+                raise ValueError("invalid retired clip filename")
             path = audio / name
             if path.exists() and existing_clip(key, clips[key]["text"], path, clips) is None:
-                raise ValueError(f"{book}: refusing to remove modified recording {name}")
+                raise ValueError(f"refusing to remove modified recording {name}")
             path.unlink(missing_ok=True)
             del clips[key]
+            print(f"{book}/{key}: removed retired clip", flush=True)
         if retired:
             write_atomic(manifest_path, json_bytes(manifest_for(book, clips), indent=2))
     finally:
