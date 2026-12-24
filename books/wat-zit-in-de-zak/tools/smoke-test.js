@@ -16,7 +16,6 @@ const { checkWord } = require('./avi-check.js');
 
 const CHROME = process.env.CHROME;
 if (!CHROME) throw new Error('Set CHROME to a dedicated test browser');
-const PORT = 9300 + Math.floor(Math.random() * 500);
 const BOOK_URL = 'file://' + path.join(__dirname, '..', 'index.html');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const VISIBLE_PAGES = "[...document.querySelectorAll('.page.slot')].filter((p) => getComputedStyle(p).display !== 'none')";
@@ -64,8 +63,8 @@ class Session {
       this.ws.send(JSON.stringify({ id, method, params }));
     });
   }
-  async evaluate(expression) {
-    const result = await this.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  async evaluate(expression, userGesture = false) {
+    const result = await this.send('Runtime.evaluate', { expression, userGesture, awaitPromise: true, returnByValue: true });
     if (result.exceptionDetails) {
       throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     }
@@ -75,8 +74,8 @@ class Session {
 
 async function main() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'book-smoke-'));
-  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-    '--window-size=1600,1087', '--no-first-run', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore', detached: true });
+  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+    '--window-size=1600,1087', '--no-first-run', 'about:blank'], { stdio: 'ignore', detached: true });
   const results = [];
   const record = (name, ok, info = '') => {
     results.push({ name, ok });
@@ -84,17 +83,23 @@ async function main() {
   };
   let session;
   try {
-    let targets = null;
-    for (let i = 0; i < 40 && !targets; i++) {
-      try { targets = await getJson(`http://127.0.0.1:${PORT}/json`); } catch (error) { await sleep(250); }
+    let page;
+    for (let i = 0; i < 80 && !page; i++) {
+      if (chrome.exitCode !== null) throw new Error('Chrome exited with code ' + chrome.exitCode);
+      try {
+        const port = parseInt(fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8'), 10);
+        const targets = await getJson(`http://127.0.0.1:${port}/json`);
+        page = targets.find(t => t.type === 'page');
+      } catch { /* Chrome may still be starting. */ }
+      if (!page) await sleep(250);
     }
-    const page = targets.find((t) => t.type === 'page');
+    if (!page) throw new Error('No Chrome page available after 20 seconds');
     const ws = new WebSocket(page.webSocketDebuggerUrl);
     await new Promise((resolve) => { ws.onopen = resolve; });
     session = new Session(ws);
     const ev = (expression) => session.evaluate(expression);
     const click = async (selector, wait = 300) => {
-      const found = await ev(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return true; })()`);
+      const found = await session.evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return true; })()`, true);
       await sleep(wait);
       return found;
     };
@@ -195,6 +200,7 @@ async function main() {
     record('the last thumbnail opens the last page', await ev(`(${VISIBLE_PAGES}).some((p) => +p.dataset.idx === PAGES.length - 1)`));
     await click('[data-nav="read"]', 500);
     if (await ev('TTS.recorded')) {
+      record('narration playback advances after a click', await ev('TTS.audio?.currentTime > 0'));
       record('the read-aloud button switches on', await ev(`document.querySelector('[data-nav="read"]').classList.contains('on')`));
       await click('[data-nav="read"]', 200);
     } else {
