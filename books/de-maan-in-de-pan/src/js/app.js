@@ -76,7 +76,7 @@ function pageInner(idx) {
         <div class="tip"><span class="ic">${IC.tap}</span><span>tik op een woord. dan hoor je het woord.</span></div>
         <div class="tip"><span class="ic">${IC.eye}</span><span>tik in de prent. dan gebeurt er iets.</span></div>
         <div class="tip"><span class="ic">${IC.arrow}</span><span>veeg of tik op de pijl. dan komt de volgende bladzijde.</span></div>
-        <div class="tip"><span class="ic">${IC.speak}</span><span>tik op de speaker. dan leest het boek voor.</span></div>
+        <div class="tip"><span class="ic">${IC.speak}</span><span>tik op de speaker. dan leest het boek voor.${typeof GENERATED_WORD_CLIPS !== 'undefined' && GENERATED_WORD_CLIPS ? '<br>stemgeluid is ai-gegenereerd.' : ''}</span></div>
       </div>
       <div class="van-art"><svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${mus({x:200,y:90,s:2.5})}</svg></div>
       <div class="lvl">avi start · kleine letters · korte woordjes · korte zinnetjes</div>`;
@@ -297,7 +297,7 @@ function stopRead() {
   $$('.w.lit').forEach((w) => w.classList.remove('lit'));
 }
 async function readAloud() {
-  if (!TTS.voice) {
+  if (!TTS.recorded) {
     toast('voorlezen gaat niet op dit apparaat. tik op een woord voor geluid.');
     S.autoRead = false; btnRead.classList.remove('on'); btnRead.setAttribute('aria-pressed', 'false');
     return;
@@ -308,18 +308,17 @@ async function readAloud() {
   const slots = S.mode === 'spread' ? [leftSlot, rightSlot] : [leftSlot];
   for (const slot of slots) {
     const idx = +slot.dataset.idx, p = PAGES[idx];
-    const words = $$('.text .w, .cover-title .w', slot);
-    if (!words.length) continue;
-    await wait(380);
-    if (token !== TTS.token) return;
-    for (const w of words) {
-      w.classList.add('lit');
-      const hs = (p.hotspots || []).find((h) => h.w && !h.noLabel && cleanWord(h.w) === cleanWord(w.textContent));
-      if (hs) activate(idx, hs, slot, { speak: false, sound: false });
-      await TTS.speak(w.textContent, { reading: true });
-      w.classList.remove('lit');
+    for (const line of $$('.text .line, .cover-title .line', slot)) {
       if (token !== TTS.token) return;
-      await wait(70);
+      const words = $$('.w', line);
+      if (!words.length) continue;
+      for (const w of words) {
+        w.classList.add('lit');
+        const hs = (p.hotspots || []).find(h => h.w && !h.noLabel && cleanWord(h.w) === cleanWord(w.textContent));
+        if (hs) activate(idx, hs, slot, { speak: false, sound: false, highlight: false });
+      }
+      await TTS.speak(words.map(w => w.textContent).join(' '), { reading: true });
+      words.forEach(w => w.classList.remove('lit'));
     }
   }
   await wait(350);
@@ -342,7 +341,7 @@ function toggleMute() {
 }
 
 /* ---------- tikken op woorden en op de prent ---------- */
-function activate(idx, hs, pageEl, { speak = true, sound = true, src = null, delay = 0 } = {}) {
+function activate(idx, hs, pageEl, { speak = true, sound = true, highlight = true, src = null, delay = 0 } = {}) {
   const found = STATE.found[idx] || (STATE.found[idx] = new Set());
   $$(`.label[data-act="${hs.act}"]`, pageEl).forEach((l) => {
     if (cleanWord(l.dataset.w) !== cleanWord(hs.w || '')) return;
@@ -351,7 +350,7 @@ function activate(idx, hs, pageEl, { speak = true, sound = true, src = null, del
     l.classList.add('hit');
     setTimeout(() => l.classList.remove('hit'), 1000 + delay);
   });
-  if (hs.w) $$('.w', pageEl).forEach((w) => {
+  if (highlight && hs.w) $$('.w', pageEl).forEach((w) => {
     if (cleanWord(w.textContent) !== cleanWord(hs.w)) return;
     w.classList.add('lit'); setTimeout(() => w.classList.remove('lit'), 1000 + delay);
   });
@@ -419,13 +418,13 @@ stage.addEventListener('click', (e) => {
     AK.ensure(); SFX.pop();
     const t = $('.anim-c', bub); if (t) restartAnim(t, 'a-pop');
     // zinnetje voorlezen en de woorden in de tekst laten oplichten
-    TTS.cancel();
+    stopRead();
     const words = $$('.w', pageEl), used = new Set();
     (bub.dataset.say || '').split(' ').forEach((w) => {
       const hit = words.find((el) => !used.has(el) && cleanWord(el.textContent) === cleanWord(w));
       if (hit) { used.add(hit); hit.classList.add('lit'); setTimeout(() => hit.classList.remove('lit'), 2600); }
     });
-    TTS.speak(bub.dataset.say);
+    TTS.speak(bub.dataset.say, { reading: true });
     return;
   }
   const hsEl = e.target.closest('[data-act]');
@@ -462,7 +461,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* geluid & spraak mogen pas na een tik starten (iPad / Safari) */
-document.addEventListener('pointerdown', () => { AK.ensure(); TTS.unlock(); }, { capture: true });
+document.addEventListener('pointerdown', () => AK.ensure(), { capture: true });
 
 /* scherm draaien / formaat */
 let resizeTimer = null;

@@ -141,50 +141,37 @@ const SFX = {
   fanfare() { [523, 659, 784, 1047, 1319].forEach((f, i) => AK.osc({ f, dur: .5, vol: .14, at: i * .1 })); AK.osc({ f: 1568, dur: .9, vol: .14, at: .5 }); },
 };
 
-/* ------------------------------------------------------------
-   Voorlezen: Web Speech API met Nederlandse stem.
-   Zonder Nederlandse stem valt het boek stil terug op geluid.
-   ------------------------------------------------------------ */
+/* Offline afspelen van de ingebouwde woord- en zinopnames. */
 const TTS = {
-  voice: null, token: 0, supported: 'speechSynthesis' in window,
-  init() {
-    if (!this.supported) return;
-    const pick = () => {
-      const vs = speechSynthesis.getVoices() || [];
-      const nl = vs.filter((v) => v.localService === true && /^nl([-_]|$)/i.test(v.lang || ''));
-      this.voice = nl.find((v) => /google|sanne|nora|xander|female|nederlands|dutch/i.test(v.name)) || nl[0] || null;
-      document.body.classList.toggle('tts', !!this.voice);
-    };
-    pick();
-    speechSynthesis.onvoiceschanged = pick;
-    setTimeout(pick, 600);
-  },
-  /** iOS/Safari vereisen dat de eerste speak() binnen een tik gebeurt */
-  unlock() {
-    if (!this.supported || this.unlocked) return;
-    this.unlocked = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* niks */ }
-  },
+  token: 0,
+  recorded: typeof GENERATED_WORD_CLIPS !== 'undefined' && GENERATED_WORD_CLIPS,
+  init() { document.body.classList.toggle('tts', this.recorded); },
   cancel() {
     this.token++;
-    if (!this.supported) return;
-    try { speechSynthesis.cancel(); } catch (e) { /* niks */ }
+    this.stopClip?.();
   },
-  /** spreekt een tekst en wacht tot hij klaar is (met veiligheids-timeout) */
-  speak(text, { rate = .85 } = {}) {
-    return new Promise((res) => {
-      if (!this.supported || !this.voice || AK.muted || !text) return res();
-      let done = false;
-      const fin = () => { if (!done) { done = true; res(); } };
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.voice = this.voice; u.lang = this.voice.lang; u.rate = rate; u.pitch = 1.1; u.volume = 1;
-        u.onend = fin; u.onerror = fin;
-        this.current = u;
-        setTimeout(() => { if (!done) speechSynthesis.speak(u); }, 40);
-        setTimeout(fin, 3200);
-      } catch (e) { res(); }
+  speak(text, { reading = false } = {}) {
+    this.stopClip?.();
+    if (!this.recorded || AK.muted || !text) return Promise.resolve();
+    const key = reading ? 'sentence:' + text.trim() : cleanWord(text);
+    if (!Object.hasOwn(CLIPS, key)) return Promise.resolve();
+    const audio = this.audio ??= new Audio();
+    this.clip = audio;
+    audio.src = 'data:audio/mpeg;base64,' + CLIPS[key];
+    audio.playbackRate = this.slow ? .78 : 1;
+    return new Promise(resolve => {
+      const finish = () => {
+        if (this.stopClip === stop) {
+          this.stopClip = null;
+          this.clip = null;
+          audio.onended = audio.onerror = null;
+        }
+        resolve();
+      };
+      const stop = () => { audio.pause(); finish(); };
+      this.stopClip = stop;
+      audio.onended = audio.onerror = finish;
+      audio.play().catch(finish);
     });
   },
 };

@@ -36,3 +36,27 @@ The checker applies a conservative project vocabulary profile, with up to four l
 The test suite checks the checker and every direct subdirectory of `books/`. For a detailed report run the checker on the individual draft with `--json`.
 
 See [AGENTS.md](AGENTS.md) for the editorial and delivery workflow.
+
+## Offline Marin-opnames bouwen
+
+De vier boeken gebruiken OpenAI `gpt-4o-mini-tts` met stem `marin` voor
+tikwoorden, voorleesregels en tekstballonnen. De MP3's worden op 24 kHz,
+128 kbps CBR en mono geleverd. De inventaris volgt de boekbron. Bij het
+voorlezen licht de hele regel op zolang de opname speelt.
+[OpenAI Speech API](https://developers.openai.com/api/docs/guides/text-to-speech)
+
+Laat Hermes/BWS `OPENAI_API_KEY` injecteren voor het genereren. De overige
+opdrachten werken lokaal zonder sleutel. Zonder boekargument verwerken ze
+alle vier de boeken.
+
+```sh
+python3 scripts/generate_openai_clips.py --only-missing
+python3 scripts/build_manifest.py
+python3 scripts/validate_audio_assets.py
+python3 scripts/publish.py
+```
+
+Neem de MP3's, het manifest en de ingebouwde opnamekaart `src/words.json`
+samen op in de wijziging. `--only-missing` hergebruikt uitsluitend intacte,
+vastgelegde opnames. De gewone build vereist een compleet gevalideerd pakket.
+Met `AVI_SILENT_PREVIEW=1` kun je boeken zonder audiomap lokaal bekijken.

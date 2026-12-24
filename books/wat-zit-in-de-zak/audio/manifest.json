@@ -1,0 +1,665 @@
+{
+  "book": "wat-zit-in-de-zak",
+  "clips": {
+    "ben": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "ben.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "2b20597c45918faea06f9141e72b4f0f9f4adc36b39ac6bedc6608cf3b91589c",
+      "text": "ben"
+    },
+    "boe": {
+      "bit_rate_bps": 128000,
+      "bytes": 9600,
+      "channels": 1,
+      "file": "boe.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "c5f4f25eb529da04308885bfaf6868e7145dcf4f16ca93107dc8dbd88d6ed965",
+      "text": "boe"
+    },
+    "daar": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "daar.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "70c59745831dccf838a8388dd9e5984401021f56a06c4eac06d6d03155e71933",
+      "text": "daar"
+    },
+    "dan": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "dan.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "d25d3ca12637ec0ff0abbf68b84ffd6748bab5a765625ba8faa7024022064336",
+      "text": "dan"
+    },
+    "dat": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "dat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "334c01567061c84033283b84e21709bde07d7fa02a674c8e232847dbed7f6707",
+      "text": "dat"
+    },
+    "de": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "de.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "6259a57d4d03255b1160ea711a1b8bf7948456105750099608f31c9427f58c75",
+      "text": "de"
+    },
+    "een": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "een.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "dbdcedba951d29d609068dcf8d7c36acf22a96b26765d0534bde281f21d052d0",
+      "text": "een"
+    },
+    "en": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "en.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "69ac65f30f6829a47b71151d081e7708cc2b8319dea5d196e0a24e13bc7e4c8f",
+      "text": "en"
+    },
+    "er": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "er.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "de7eb61469fd4b8d3e20dd780828d8b5c7d02c5dc4faef43e7bc7481ef5f70cf",
+      "text": "er"
+    },
+    "het": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "het.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a6a5c1dce5c6bcc8675e59082e4144902ee35babb82ec11bbc4be159a71210c5",
+      "text": "het"
+    },
+    "hik": {
+      "bit_rate_bps": 128000,
+      "bytes": 31488,
+      "channels": 1,
+      "file": "hik.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "289203623135c918e911775012708df2fd2c90992526e98388296d677be9cbb4",
+      "text": "hik"
+    },
+    "hoor": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "hoor.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "21571fc022d7adfa778efa8ef33a8de09a14ec31f39ee29db7c18cfedf49f954",
+      "text": "hoor"
+    },
+    "hop": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "hop.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "26f2adc4d293c12afc79f56dfcf7a2e02b2cf8f0da98687adb4cf2032c9f7f46",
+      "text": "hop"
+    },
+    "ik": {
+      "bit_rate_bps": 128000,
+      "bytes": 13056,
+      "channels": 1,
+      "file": "ik.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f1ef171a7190c740f96cd5306ea50c1483165b0870212c59884858ddd4ada9ad",
+      "text": "ik"
+    },
+    "in": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "in.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "81570dada7c1057f6c1f3bcea449bf1da311c22676675d4baec2848c62085bb1",
+      "text": "in"
+    },
+    "is": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "is.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e65f5ad47883813659fee290922ea67b476c6e08ed4f6f6635b0a91fe59c226a",
+      "text": "is"
+    },
+    "je": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "je.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "949f82a28ce8f302df9b15b6d65ede9f65599a6452399ec823e438664a079823",
+      "text": "je"
+    },
+    "kat": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "kat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "5e01941b31fa0e7cc1163f466cb727039952d2dc7d883f80bd364f939091a575",
+      "text": "kat"
+    },
+    "kom": {
+      "bit_rate_bps": 128000,
+      "bytes": 17664,
+      "channels": 1,
+      "file": "kom.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "6dfed78a4fb97d617ba706d6421b3025a452d21c6071c9d9880ad1717c844439",
+      "text": "kom"
+    },
+    "maar": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "maar.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0952d6b142826f6bfaf03451f6a4da38eb3dd0d66f51554a438c0513782b82f3",
+      "text": "maar"
+    },
+    "mat": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "mat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "4d642dbd280b8eaaf5929716a36647d6b5639d352208cb6fd30b3d1d7ead862f",
+      "text": "mat"
+    },
+    "me": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "me.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "aeb1ee1a01b800894a5684f246b0861c9d010a906904f5e2ef2886af98e0d30b",
+      "text": "me"
+    },
+    "mus": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "mus.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3351cacee76ff0162ded236448b5adfde3ed1488cff3f506635e67523c6d2529",
+      "text": "mus"
+    },
+    "nee": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "nee.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "1daa92daa0af193a21c01b9388a71e1fd10436647256d2675266b99828ff9332",
+      "text": "nee"
+    },
+    "oor": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "oor.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e573f95757426bf61adee192ef463465a81857a561033572456882c6335885e1",
+      "text": "oor"
+    },
+    "op": {
+      "bit_rate_bps": 128000,
+      "bytes": 25728,
+      "channels": 1,
+      "file": "op.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "c5559304a7e35054d175dd19e030fd21e8262bd81ffd85f7d10f835a1182d804",
+      "text": "op"
+    },
+    "pip": {
+      "bit_rate_bps": 128000,
+      "bytes": 11520,
+      "channels": 1,
+      "file": "pip.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "08ab909426362456200a185a361aa29f9cfb1b82b3ed7d3f72f2335e069e5362",
+      "text": "pip"
+    },
+    "poes": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "poes.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f8160074fd1938f3e9671078addbb8159d354e6c4ad3d1ac34636619e6695bb3",
+      "text": "poes"
+    },
+    "sentence:boe!": {
+      "bit_rate_bps": 128000,
+      "bytes": 9600,
+      "channels": 1,
+      "file": "line-32eb86c236d4cd9a4685e1785714a75871811697e40eba8860e28860c52d3729.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "849908f8a5a2292fadf16fd2205961af4e6fe4cdcf991d4286c121edffb061b5",
+      "text": "boe!"
+    },
+    "sentence:daar ben je!": {
+      "bit_rate_bps": 128000,
+      "bytes": 27264,
+      "channels": 1,
+      "file": "line-5a8af3312ab7a06ed116a424745e9e2f86d5be3d4e9bffe51d29b6c60a79df04.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "9bfb7a0eb85db6b9b3e3f9381eb6d2c4fb0617607887068930f015d906783f62",
+      "text": "daar ben je!"
+    },
+    "sentence:dat was het.": {
+      "bit_rate_bps": 128000,
+      "bytes": 26496,
+      "channels": 1,
+      "file": "line-27e8593257e3a37e0e202633fdafbeb46d805cce35fc924b04d9c400635aade4.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "cf18bda57a5363c52c44ddd6e1d6315147a5620ae3e956e5b6eb7c5a1b3be86e",
+      "text": "dat was het."
+    },
+    "sentence:de mus zit op me!": {
+      "bit_rate_bps": 128000,
+      "bytes": 29568,
+      "channels": 1,
+      "file": "line-d11870b22a7f92c0d1a36d32aab1874eddb139f22bd39cc9a971b29ff0b87829.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "038c578c20baf95940a2f541471617b37b175cdefc45c5badfa2960772d20c18",
+      "text": "de mus zit op me!"
+    },
+    "sentence:een kat?": {
+      "bit_rate_bps": 128000,
+      "bytes": 30720,
+      "channels": 1,
+      "file": "line-0739c79c1c5cfdba1c911ac9dd642dc6547fb228b04849dc84473f739c16b8b0.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "d840818e410cc5c2f2a311831c5598597b81c355256cc8a7eec049038d2d4e55",
+      "text": "een kat?"
+    },
+    "sentence:een mus dan?": {
+      "bit_rate_bps": 128000,
+      "bytes": 33792,
+      "channels": 1,
+      "file": "line-852406764f308d9170db39820cf0cf3a2b429f70332aedd25d7d32ecbb63eb9d.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3948db1af73a86dfb210056e989176ac35ddba54ea6c50004c94dce599dde9ff",
+      "text": "een mus dan?"
+    },
+    "sentence:een oor!": {
+      "bit_rate_bps": 128000,
+      "bytes": 28800,
+      "channels": 1,
+      "file": "line-fd62d9f2419788d7d534dcd6c1b07ab411be04705a822a5fbea9506aefcd9c5b.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a778c5d0ab6826fda2d953075736caec19e16f36468bb8c984de5e5b396f23e7",
+      "text": "een oor!"
+    },
+    "sentence:en daar?": {
+      "bit_rate_bps": 128000,
+      "bytes": 22656,
+      "channels": 1,
+      "file": "line-4e6cd6f29bc8a2185493718dcec315076caa718083c9ef7a44af7f523c98a110.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "03bce5a05af9ff0e5f681b93dd6b263adb93da7ac367e08aab0474d19944fc08",
+      "text": "en daar?"
+    },
+    "sentence:en?": {
+      "bit_rate_bps": 128000,
+      "bytes": 24192,
+      "channels": 1,
+      "file": "line-648016d27df04f6b8cd26d482354813c36c63b54ad95713928773a697e4a9e8c.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0f09baeffa2cdf5e174245c6777f0e086dd3dd4e2e42a3ff5ef6e69233dab8c1",
+      "text": "en?"
+    },
+    "sentence:hik!": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "line-b65688c2fbc2fe57f1e536758b0a1c2d37b0eb8d813e3d2bcf5f8c5b428a426a.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f928b3d012a5f43fe0923a8bfa4ea548c08d14b1ca7f900a92f911c624b781e0",
+      "text": "hik!"
+    },
+    "sentence:hop!": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "line-acbcb5ffd44166dcd5cf00aca3c24e36fa08d5122d46c93a68bfe8e40df3f046.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "67497580bc766eafe6e18dc9538800bb9b21fb6a0c6442d98b4e89b762a1f3af",
+      "text": "hop!"
+    },
+    "sentence:hop, zak, hop!": {
+      "bit_rate_bps": 128000,
+      "bytes": 33024,
+      "channels": 1,
+      "file": "line-829273a04b0b7a99471a95346fe534a3368fd507473d22b86d2479aa0138a712.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0061fd5799c063d614eb59bb056b10f7b942dbc06333a91504f6344bbfe2cd7c",
+      "text": "hop, zak, hop!"
+    },
+    "sentence:ik weet wat!": {
+      "bit_rate_bps": 128000,
+      "bytes": 36096,
+      "channels": 1,
+      "file": "line-b512d975b6ed5f73cb89e4749e9791c3ce759dc9e355766005f96112a1db6d46.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "54189c88da19f01f4ae55ce10dc1afe57bfe5cd0e4ab7b3783be5e909d3d3070",
+      "text": "ik weet wat!"
+    },
+    "sentence:in de zak?": {
+      "bit_rate_bps": 128000,
+      "bytes": 29568,
+      "channels": 1,
+      "file": "line-e6bb19341846f976a6350fb1247e7cbf22027f9ceb573be9fb35f681766bfb05.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e21c30f58a640bd49f9ae484a5bae2609e303daaae7d0cc091df042884b46f48",
+      "text": "in de zak?"
+    },
+    "sentence:is de hik er weer?": {
+      "bit_rate_bps": 128000,
+      "bytes": 37632,
+      "channels": 1,
+      "file": "line-5282b902dc47bc8b45ac7daa3a21baf288d340edc3c45c3f3e3b615d506c13b8.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "c7e78398d9966916f5c3124973ee7d84ac81dbed7babfcbf75b4dba68fd65066",
+      "text": "is de hik er weer?"
+    },
+    "sentence:je zit op me!": {
+      "bit_rate_bps": 128000,
+      "bytes": 23424,
+      "channels": 1,
+      "file": "line-d258ea48d87c952a0721609b94ff503fae116a711523028d7888b89e31638246.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "64fcf046a409f780a5681b804fbb0b043e11a4e99399841ba43295b36baef092",
+      "text": "je zit op me!"
+    },
+    "sentence:kom maar.": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "line-1c8770172bbb2c6958e2af8020f6682c44f9375402d9d0060f4412f3a32c5ca9.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e6831231b06d7c7ae035c8309af4b61d5a83e586da84d75046adbceb707e0ebb",
+      "text": "kom maar."
+    },
+    "sentence:nee hoor!": {
+      "bit_rate_bps": 128000,
+      "bytes": 28032,
+      "channels": 1,
+      "file": "line-1c34ded8668b0cb56090b7471b58e8530fbf0221f9ee8036d977dff8c9b28d55.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "86851150307c4ecfe87363d254f4c58727c10d0805ebd2d06d7a8b337d738660",
+      "text": "nee hoor!"
+    },
+    "sentence:nee!": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "line-136fff2cb2fe082c634b9df37a57f67322b7bfff7ebb576aec0c76c0d3953121.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "31498694b0284dc2ad06095f27349a6a07813e034b8ccecc3267e9462a01cb59",
+      "text": "nee!"
+    },
+    "sentence:pip?": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "line-122f670db6c13d7d0183cfa6b32999efead5590f6e6c906f9df5105907cf0a0f.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "00df1b788b11702e1f8c4afcbc92a72fa93a117bd2298c34e0da2a22c00b0cbf",
+      "text": "pip?"
+    },
+    "sentence:poes zit op de mat.": {
+      "bit_rate_bps": 128000,
+      "bytes": 34560,
+      "channels": 1,
+      "file": "line-0dbeb74da4408570c475e19b04cbb3824cc4fefd5510e49d0b2b9578ae826194.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "baea97b5821142e08a13c49dba8f80ee3aacf3873358346b1ee6070c97303a6c",
+      "text": "poes zit op de mat."
+    },
+    "sentence:toe maar.": {
+      "bit_rate_bps": 128000,
+      "bytes": 28800,
+      "channels": 1,
+      "file": "line-a8f4eeed9c5cc39d7a20341e93172240acfb9babeff9c35be7b9649cb8b1bbfc.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e906b91746347abdc612a92cb6adbf3542ecfbe9f0c28c14a0e286411f591a68",
+      "text": "toe maar."
+    },
+    "sentence:wat een oor!": {
+      "bit_rate_bps": 128000,
+      "bytes": 32256,
+      "channels": 1,
+      "file": "line-e3eae4a72821d32f1b4a5bca4a7c5d47177a37755aadd8dc2848af5dc23484c7.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "02b6b6ca24b97ae1b03102c117268e9f8afc3cd8f4ba289ff055ef3bb2aa1703",
+      "text": "wat een oor!"
+    },
+    "sentence:wat is dat?": {
+      "bit_rate_bps": 128000,
+      "bytes": 28032,
+      "channels": 1,
+      "file": "line-5d4ee458956f564d2457f2c81aa906ab1cf950c01833a58750535a635bc72061.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "22605116aa698cb275937a73756618c2a8e5fe118aa9995abc5133ac492ec4af",
+      "text": "wat is dat?"
+    },
+    "sentence:wat zit": {
+      "bit_rate_bps": 128000,
+      "bytes": 24192,
+      "channels": 1,
+      "file": "line-12bdcf6bbe3e21b5d8a831477d902c01af82bb6a7ec37abdf77253c078f5aa41.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3332c0e151d879e19978c2c6c1d473c382958096bc68040575f6b2cdc3603934",
+      "text": "wat zit"
+    },
+    "sentence:wat zit daar?": {
+      "bit_rate_bps": 128000,
+      "bytes": 30720,
+      "channels": 1,
+      "file": "line-6c4a5b91b73e692dd9423fa06827493a7b2477bf9324c30ec2891cda8a41438b.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "6ba0b91bc812ebb0dfa25cd2a2557b2cda31d7aa6da1a6f203a12653d34acd24",
+      "text": "wat zit daar?"
+    },
+    "sentence:wat zit in de zak?": {
+      "bit_rate_bps": 128000,
+      "bytes": 36096,
+      "channels": 1,
+      "file": "line-adc5060c96603575edba1037082f5ad9008c454d9cf59d41924db1f7241f1b9c.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "b2308cf84b66580f46a0b920a94ddcc033496107e679a5c9da5ab42d0f108e68",
+      "text": "wat zit in de zak?"
+    },
+    "sentence:zoek maar.": {
+      "bit_rate_bps": 128000,
+      "bytes": 19968,
+      "channels": 1,
+      "file": "line-1b6612179f15fe21895f85d4bb3e8d6bf9996e6f538574401fd9791a8af38558.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "16da0d286934809a7028c78a7c166f9e3c58de7862d7f5c655eab81c5abd9edf",
+      "text": "zoek maar."
+    },
+    "toe": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "toe.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "7ae5c93dfcf32f8a18b0680913871532610f0de577a293bc3078398b3ebed300",
+      "text": "toe"
+    },
+    "veer": {
+      "bit_rate_bps": 128000,
+      "bytes": 14592,
+      "channels": 1,
+      "file": "veer.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "5adf6acaba03a7bea1560e961ed9c51af52d2fab3f6097c47ba958496f52053e",
+      "text": "veer"
+    },
+    "was": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "was.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e1822d038e653544251abb88b08a2fb60e142763d837bf677899d7e55887f78e",
+      "text": "was"
+    },
+    "wat": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "wat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "587daa46a55c8f91371333311da1d836f01f8139f8526b7a8e65db5fee125a7b",
+      "text": "wat"
+    },
+    "weer": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "weer.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a120ca5aaee22db355e1f7162df55477ebd343b91ad3d5b94d44f6cb3b4a1ba0",
+      "text": "weer"
+    },
+    "weet": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "weet.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "1f087c176cb890ade941876e807644edd7e7d4df805585705c7d6b63aa9e24cf",
+      "text": "weet"
+    },
+    "zak": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "zak.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "49aa036a73f9da7b76eca5ed6a7fecd1451e2fe3cec57de9af9770e56b0a286a",
+      "text": "zak"
+    },
+    "zit": {
+      "bit_rate_bps": 128000,
+      "bytes": 11520,
+      "channels": 1,
+      "file": "zit.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "76d6c4e613ca1732b030258906256b1bf19bdcefc8c86b4282d00d958a2f2000",
+      "text": "zit"
+    },
+    "zoek": {
+      "bit_rate_bps": 128000,
+      "bytes": 32256,
+      "channels": 1,
+      "file": "zoek.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "66448a9eb687841ea80f776b250af76e74273da470727ad92b65dfcfbe12e62f",
+      "text": "zoek"
+    }
+  },
+  "generation": {
+    "endpoint": "POST /v1/audio/speech",
+    "instructions": "Speak warmly, clearly, and encouragingly in Dutch for young children. Use a calm, moderate pace. Sound friendly and proud, never rushed or harsh. Say only the supplied Dutch word, once, in isolation. Pronounce it as a Dutch word, without spelling it out or adding a phrase.",
+    "locale": "nl-NL",
+    "model": "gpt-4o-mini-tts",
+    "narration_instructions": "Read the supplied Dutch text naturally and clearly for young beginning readers. Use a calm pace and pronounce all the words in order. Say only the supplied text.",
+    "provider": "openai",
+    "voice": "marin"
+  },
+  "version": 2
+}

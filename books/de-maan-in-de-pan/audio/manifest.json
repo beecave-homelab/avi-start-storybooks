@@ -1,0 +1,705 @@
+{
+  "book": "de-maan-in-de-pan",
+  "clips": {
+    "ben": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "ben.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "2b20597c45918faea06f9141e72b4f0f9f4adc36b39ac6bedc6608cf3b91589c",
+      "text": "ben"
+    },
+    "daar": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "daar.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "70c59745831dccf838a8388dd9e5984401021f56a06c4eac06d6d03155e71933",
+      "text": "daar"
+    },
+    "dat": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "dat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "334c01567061c84033283b84e21709bde07d7fa02a674c8e232847dbed7f6707",
+      "text": "dat"
+    },
+    "de": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "de.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "6259a57d4d03255b1160ea711a1b8bf7948456105750099608f31c9427f58c75",
+      "text": "de"
+    },
+    "dit": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "dit.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "77caeeaabc67c4b8c2443c83fa3aa1562018ed44b57365ae7f08835b30b80016",
+      "text": "dit"
+    },
+    "een": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "een.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "dbdcedba951d29d609068dcf8d7c36acf22a96b26765d0534bde281f21d052d0",
+      "text": "een"
+    },
+    "en": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "en.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "69ac65f30f6829a47b71151d081e7708cc2b8319dea5d196e0a24e13bc7e4c8f",
+      "text": "en"
+    },
+    "het": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "het.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a6a5c1dce5c6bcc8675e59082e4144902ee35babb82ec11bbc4be159a71210c5",
+      "text": "het"
+    },
+    "hoe": {
+      "bit_rate_bps": 128000,
+      "bytes": 21120,
+      "channels": 1,
+      "file": "hoe.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "9ea7134c174881f5e169ec49b85e27d62c7c25cafe84b4d4823c29efad4254ea",
+      "text": "hoe"
+    },
+    "ik": {
+      "bit_rate_bps": 128000,
+      "bytes": 13056,
+      "channels": 1,
+      "file": "ik.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f1ef171a7190c740f96cd5306ea50c1483165b0870212c59884858ddd4ada9ad",
+      "text": "ik"
+    },
+    "in": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "in.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "81570dada7c1057f6c1f3bcea449bf1da311c22676675d4baec2848c62085bb1",
+      "text": "in"
+    },
+    "is": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "is.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e65f5ad47883813659fee290922ea67b476c6e08ed4f6f6635b0a91fe59c226a",
+      "text": "is"
+    },
+    "je": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "je.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "949f82a28ce8f302df9b15b6d65ede9f65599a6452399ec823e438664a079823",
+      "text": "je"
+    },
+    "kan": {
+      "bit_rate_bps": 128000,
+      "bytes": 16128,
+      "channels": 1,
+      "file": "kan.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "4a6e346c344dc689cc7c427be1c07ddec6850f621e85b5ea56da958dfb234bbd",
+      "text": "kan"
+    },
+    "kom": {
+      "bit_rate_bps": 128000,
+      "bytes": 17664,
+      "channels": 1,
+      "file": "kom.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "6dfed78a4fb97d617ba706d6421b3025a452d21c6071c9d9880ad1717c844439",
+      "text": "kom"
+    },
+    "maan": {
+      "bit_rate_bps": 128000,
+      "bytes": 13056,
+      "channels": 1,
+      "file": "maan.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "9fedbdefc01cda907efff4db701348ee72a73d0a6926f66de5926b55c4b14204",
+      "text": "maan"
+    },
+    "maar": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "maar.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0952d6b142826f6bfaf03451f6a4da38eb3dd0d66f51554a438c0513782b82f3",
+      "text": "maar"
+    },
+    "mat": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "mat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "4d642dbd280b8eaaf5929716a36647d6b5639d352208cb6fd30b3d1d7ead862f",
+      "text": "mat"
+    },
+    "mok": {
+      "bit_rate_bps": 128000,
+      "bytes": 24960,
+      "channels": 1,
+      "file": "mok.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "257b805f11ec10508429c9b1dcdb89a4acf5e2e23309426e6284a65b34fcb7b0",
+      "text": "mok"
+    },
+    "mus": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "mus.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3351cacee76ff0162ded236448b5adfde3ed1488cff3f506635e67523c6d2529",
+      "text": "mus"
+    },
+    "nee": {
+      "bit_rate_bps": 128000,
+      "bytes": 13824,
+      "channels": 1,
+      "file": "nee.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "1daa92daa0af193a21c01b9388a71e1fd10436647256d2675266b99828ff9332",
+      "text": "nee"
+    },
+    "ook": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "ook.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e9cb4b10c3cf957d243aad3e048e6738eb660d239918e845ec1ea9bff0a12302",
+      "text": "ook"
+    },
+    "op": {
+      "bit_rate_bps": 128000,
+      "bytes": 25728,
+      "channels": 1,
+      "file": "op.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "c5559304a7e35054d175dd19e030fd21e8262bd81ffd85f7d10f835a1182d804",
+      "text": "op"
+    },
+    "pak": {
+      "bit_rate_bps": 128000,
+      "bytes": 28800,
+      "channels": 1,
+      "file": "pak.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f35169397c32309d9a44f31457384119423539fdc63226e5ae907ec9e36882e0",
+      "text": "pak"
+    },
+    "pan": {
+      "bit_rate_bps": 128000,
+      "bytes": 28032,
+      "channels": 1,
+      "file": "pan.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "cb0ab4b0079eb656e8431ee78e4cfc1645f4c2ef8d3378215846987148affa43",
+      "text": "pan"
+    },
+    "pip": {
+      "bit_rate_bps": 128000,
+      "bytes": 11520,
+      "channels": 1,
+      "file": "pip.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "08ab909426362456200a185a361aa29f9cfb1b82b3ed7d3f72f2335e069e5362",
+      "text": "pip"
+    },
+    "roos": {
+      "bit_rate_bps": 128000,
+      "bytes": 16128,
+      "channels": 1,
+      "file": "roos.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "09d13de0790b3e9153995203dbcf83b3af261026ac1fb4fe0b79f29c4a869eac",
+      "text": "roos"
+    },
+    "sentence:daar ben je weer!": {
+      "bit_rate_bps": 128000,
+      "bytes": 24960,
+      "channels": 1,
+      "file": "line-f56caea1f14fcc2745f1b7b1337efe5a5066c10a66de0804207ba882e460b134.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0bc3e6ecd1e27e695d2f1b16b19d323e68e0b0a6c2f1ce733af53f5e8a5f8adc",
+      "text": "daar ben je weer!"
+    },
+    "sentence:daar is een pan.": {
+      "bit_rate_bps": 128000,
+      "bytes": 42624,
+      "channels": 1,
+      "file": "line-269dd37933630c15b25c060307afadbc4608e129565f8fc7819de68aa2dd79ff.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "615d2827a62b72bfd3fb795aa4a5e5d63a99214c2d9354225a7e9e834cee2403",
+      "text": "daar is een pan."
+    },
+    "sentence:daar is ook een maan!": {
+      "bit_rate_bps": 128000,
+      "bytes": 47232,
+      "channels": 1,
+      "file": "line-990272439eab159e0b5d08d912141340ee5c191566cf14f8e83e72c7764c29f1.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "cac685bb975c2b663a2b768cfca28a5f0dc5b75a5770e6b9137432b9242a4b22",
+      "text": "daar is ook een maan!"
+    },
+    "sentence:dat was het.": {
+      "bit_rate_bps": 128000,
+      "bytes": 26496,
+      "channels": 1,
+      "file": "line-27e8593257e3a37e0e202633fdafbeb46d805cce35fc924b04d9c400635aade4.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "cf18bda57a5363c52c44ddd6e1d6315147a5620ae3e956e5b6eb7c5a1b3be86e",
+      "text": "dat was het."
+    },
+    "sentence:de maan": {
+      "bit_rate_bps": 128000,
+      "bytes": 26496,
+      "channels": 1,
+      "file": "line-54c51328c41c798fac52c626ecc374e0736e72f70e26f6c8766c8e82b2d56b95.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "4dd8e91432ae934c35c4885174552226f25fe973e2fcaa141f7a9c2c74603a56",
+      "text": "de maan"
+    },
+    "sentence:de maan in de mok!": {
+      "bit_rate_bps": 128000,
+      "bytes": 37632,
+      "channels": 1,
+      "file": "line-71c9320a53b3956217e16de96c3848bd8d48175bff2dbf57d4bd973ee1935b2e.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3f25ad1569d18ea1bf116da190ed497be59087416a0c7c0b9f42ca6468b24973",
+      "text": "de maan in de mok!"
+    },
+    "sentence:de maan in de pan": {
+      "bit_rate_bps": 128000,
+      "bytes": 33024,
+      "channels": 1,
+      "file": "line-4fefbafa22077a150eed5a3a057138010263ae152d8c1d8fbb541612574355b9.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "b48505287290f84e55f8d9071cbe84878605a2d57a7a6de2d36f067d5329cb77",
+      "text": "de maan in de pan"
+    },
+    "sentence:de maan is daar.": {
+      "bit_rate_bps": 128000,
+      "bytes": 30720,
+      "channels": 1,
+      "file": "line-a38d87c1cd2921a25ba22cb6e07e6059df11f9e90900ec11ad3d72514a9f1825.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "87908495858e20d39a7dad85b75b9a33b2b56d71b9afe09e5f407a1e60020681",
+      "text": "de maan is daar."
+    },
+    "sentence:de maan!": {
+      "bit_rate_bps": 128000,
+      "bytes": 22656,
+      "channels": 1,
+      "file": "line-9601c2a88319fb1f0c456ad187e9bca42601208178fa561b1f49cd07cfb209d3.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "32097737e9771e7418fc5bde8b3387f3047fc2496590f4115e0c7877d2857954",
+      "text": "de maan!"
+    },
+    "sentence:dit is pip.": {
+      "bit_rate_bps": 128000,
+      "bytes": 31488,
+      "channels": 1,
+      "file": "line-72c7632e35337bd53193077b52c05adef6d5af5eb8aa2ae686d01f14fed049a7.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "ef611daeab09fcc8efb7f06edea786e2225e24451a9fbf5494ac25d6dd9d8f34",
+      "text": "dit is pip."
+    },
+    "sentence:een maan voor de mus.": {
+      "bit_rate_bps": 128000,
+      "bytes": 38400,
+      "channels": 1,
+      "file": "line-404520fae2bbff3ce6d61ba2bc68d2a2e41ea44d094070191c744f76f04e309b.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "207464ecffa7cdfd5ab8994f04de79fca015a9215300606ab00bc261288718b8",
+      "text": "een maan voor de mus."
+    },
+    "sentence:een maan voor pip.": {
+      "bit_rate_bps": 128000,
+      "bytes": 41088,
+      "channels": 1,
+      "file": "line-3073e8c16d2b6d25b8a2a645bd1a395387f7eefc2f2aa6572c9010ef5e79f1f5.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "fd627d83cf3db738dc92012676d6d4d0ef25bd8bae5586b86e73834ab0d5c964",
+      "text": "een maan voor pip."
+    },
+    "sentence:een mus!": {
+      "bit_rate_bps": 128000,
+      "bytes": 21888,
+      "channels": 1,
+      "file": "line-0f423e29195d7edea212cbd528c43c6cb7ce29efa14c7a3a1a03fc388fb64445.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "be876b4cca3d82b74e826e0fa3e1ee7df5a2a9b87c4483ee4a8c847b722e03c6",
+      "text": "een mus!"
+    },
+    "sentence:een tik op de maan.": {
+      "bit_rate_bps": 128000,
+      "bytes": 37632,
+      "channels": 1,
+      "file": "line-8a16a8f7097b534b76d3ffd575d46415a36caedab6ecf3eb41fc069e69702651.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "651db57a934a9c9ea99f0dc9c1f9f821ac6102a1367dd5586eb1264d63c89ee8",
+      "text": "een tik op de maan."
+    },
+    "sentence:en ook in de pan!": {
+      "bit_rate_bps": 128000,
+      "bytes": 36096,
+      "channels": 1,
+      "file": "line-4a36b5ec32437c5ac0f6014f5cc58bbdaf7345875b60ab056279a33317f8f5e3.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "39f39b2015a4874b390c9381d1c5a0aca125b906094981da4da35c6b29b012fb",
+      "text": "en ook in de pan!"
+    },
+    "sentence:het kan!": {
+      "bit_rate_bps": 128000,
+      "bytes": 23424,
+      "channels": 1,
+      "file": "line-53dc60c2cd68ad0888c4b61d1f35dca55df114542988c05ce904569e40a0f9ae.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a61766d5b111a194b050299681cc0ff26c7d2f365e221606032ae9ebafdd7a68",
+      "text": "het kan!"
+    },
+    "sentence:hoe kan dat?": {
+      "bit_rate_bps": 128000,
+      "bytes": 26496,
+      "channels": 1,
+      "file": "line-6e80383ec6fb1d8f444284dc2e2eb96e9cb868624e233bf99f4cadda22b809fa.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "f615e4b297f7e61527c9136549f8e6649dc9c0083c28c0c8ac9df823d24bd26b",
+      "text": "hoe kan dat?"
+    },
+    "sentence:ik pak een mok.": {
+      "bit_rate_bps": 128000,
+      "bytes": 32256,
+      "channels": 1,
+      "file": "line-711b4f0b3302624dd6e3c7c2fb9dc398e8b9aafa35ab305d185519829d2daed7.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "ecbe8a0eee3be0d89a4303763dd680e12df686feea2853f6a7a66707d58ed600",
+      "text": "ik pak een mok."
+    },
+    "sentence:ik pak je.": {
+      "bit_rate_bps": 128000,
+      "bytes": 19968,
+      "channels": 1,
+      "file": "line-0d199ec0c598881ad5c51313754e7078dc3e18b937110a01f3fe6e20358e72e2.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "5f722982f392ea2ed09027f1b44840a47cebf33aaf127c0d4021c799be60ec23",
+      "text": "ik pak je."
+    },
+    "sentence:in de pan": {
+      "bit_rate_bps": 128000,
+      "bytes": 33792,
+      "channels": 1,
+      "file": "line-4e6d3d56f75022c87e278ff5db54c83f827b3e6ae146d9ffd507abf51eadf5c5.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "85ec61219460f1ff4fbd1102c680186637c5cd3daff4ee08d538b8b01b1f98c6",
+      "text": "in de pan"
+    },
+    "sentence:in de pan?": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "line-c0772eb13daa5f1fb95dbbe791d93252d576358ea7e3721d0e72d973160096e7.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "2cada66076e37e322804d56f86429356a4911b377fbf9705fbee469319f1693e",
+      "text": "in de pan?"
+    },
+    "sentence:kan dat ook?": {
+      "bit_rate_bps": 128000,
+      "bytes": 29568,
+      "channels": 1,
+      "file": "line-2756d0e401c98644d96366fb7ffb9dd8c226d9f182be1d4fb3c12eb7e3bb5249.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "8c56b9a36f28fff2246b4e22fe5c54d67cd673571c40875acb30ea7c6c29c78d",
+      "text": "kan dat ook?"
+    },
+    "sentence:kom je weer?": {
+      "bit_rate_bps": 128000,
+      "bytes": 27264,
+      "channels": 1,
+      "file": "line-f718d2729ad2804f7dd2b312b415b125b64fc0740b03c98003125a2bd4f6998f.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "059dd3661acdbbfff2d1b949c1f59455666dbed166648fd42f88e0ef0d4db5af",
+      "text": "kom je weer?"
+    },
+    "sentence:kom maar, maan.": {
+      "bit_rate_bps": 128000,
+      "bytes": 28032,
+      "channels": 1,
+      "file": "line-33e58b4787ea2e8016047ed8af96fd86240439e6d5dc565dff9d1b3451357f85.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "ed0a0c7e82f5197b1cb31e6ad03c9c3d8a3026dacb7fae7822fc97a4e4f0bf9e",
+      "text": "kom maar, maan."
+    },
+    "sentence:maan, waar ben je?": {
+      "bit_rate_bps": 128000,
+      "bytes": 44160,
+      "channels": 1,
+      "file": "line-6b75ca76ef9e4a4d7981de14d881ab34ecd9feab955903a18444fd85afa4867d.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "8d11da181ea62253c1de5fba7081222573b47b16543cb11c179a70d1ce79af4a",
+      "text": "maan, waar ben je?"
+    },
+    "sentence:nee!": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "line-136fff2cb2fe082c634b9df37a57f67322b7bfff7ebb576aec0c76c0d3953121.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "31498694b0284dc2ad06095f27349a6a07813e034b8ccecc3267e9462a01cb59",
+      "text": "nee!"
+    },
+    "sentence:pip is sip.": {
+      "bit_rate_bps": 128000,
+      "bytes": 29568,
+      "channels": 1,
+      "file": "line-774918736e6233874cdbe381d9c93195223288e290645f6f57d532fa4ad01118.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "91bf67347456fbecb909cfa2615b4947757ffbac62297f14ff4a1c84bc7b83ff",
+      "text": "pip is sip."
+    },
+    "sentence:pip zit op de mat.": {
+      "bit_rate_bps": 128000,
+      "bytes": 28800,
+      "channels": 1,
+      "file": "line-268dbdd707c72c34169680502e5caf8c26c41389a07325965c674e0af4ff829d.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "83c25342b60c90a2a077e5ab3c379a8026b4b033ec66ab1f1e22ba6d00f215a8",
+      "text": "pip zit op de mat."
+    },
+    "sentence:tik!": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "line-c4e85ed86453ef12036afb9bdfd15c27335d78012559db9c7eaa3105b38e734c.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "ccd2beb919ac3ade897176ef37b6c125cc22f814e52e98d9d0a541376ccb20c1",
+      "text": "tik!"
+    },
+    "sentence:waar is de maan?": {
+      "bit_rate_bps": 128000,
+      "bytes": 27264,
+      "channels": 1,
+      "file": "line-455f6ec4e00dc0cf06098f8f2c5de0fc1d338a72d1c3c64c65472fa70c79a587.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "0d94350a4b0c92414d9d7964b8f4624884c622250bc6ae89486301321679110a",
+      "text": "waar is de maan?"
+    },
+    "sentence:wat is dat?": {
+      "bit_rate_bps": 128000,
+      "bytes": 28032,
+      "channels": 1,
+      "file": "line-5d4ee458956f564d2457f2c81aa906ab1cf950c01833a58750535a635bc72061.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "22605116aa698cb275937a73756618c2a8e5fe118aa9995abc5133ac492ec4af",
+      "text": "wat is dat?"
+    },
+    "sentence:wat zit in de pan?": {
+      "bit_rate_bps": 128000,
+      "bytes": 35328,
+      "channels": 1,
+      "file": "line-0941ffad8b0deeafa30e548cadbcfb33765981b51801f1365a19b8036dbeaf1e.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "19d7aa2f627cbe9e72d040551ab851ece78f700d53ba548fe620c63131caf239",
+      "text": "wat zit in de pan?"
+    },
+    "sentence:zoek maar.": {
+      "bit_rate_bps": 128000,
+      "bytes": 19968,
+      "channels": 1,
+      "file": "line-1b6612179f15fe21895f85d4bb3e8d6bf9996e6f538574401fd9791a8af38558.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "16da0d286934809a7028c78a7c166f9e3c58de7862d7f5c655eab81c5abd9edf",
+      "text": "zoek maar."
+    },
+    "sip": {
+      "bit_rate_bps": 128000,
+      "bytes": 16128,
+      "channels": 1,
+      "file": "sip.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "fa5d0a5ba63797d1724f1337d8e96db31218b37fa395e9942eb95971e86a72b4",
+      "text": "sip"
+    },
+    "tik": {
+      "bit_rate_bps": 128000,
+      "bytes": 16896,
+      "channels": 1,
+      "file": "tik.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "143a27784ba346c6b2c09af259fd5b28a5eaa5e61fe22ae619ba0bcefbd6f07c",
+      "text": "tik"
+    },
+    "voor": {
+      "bit_rate_bps": 128000,
+      "bytes": 14592,
+      "channels": 1,
+      "file": "voor.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "38a62cada528af6c196c372b1a97ab72f68904143c22238085cdeea515260952",
+      "text": "voor"
+    },
+    "waar": {
+      "bit_rate_bps": 128000,
+      "bytes": 19200,
+      "channels": 1,
+      "file": "waar.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "3a2618f9808e7fb74a1d9cbeb732d09943b13efc8a066f4dd8d8e3c52d70aa19",
+      "text": "waar"
+    },
+    "was": {
+      "bit_rate_bps": 128000,
+      "bytes": 18432,
+      "channels": 1,
+      "file": "was.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "e1822d038e653544251abb88b08a2fb60e142763d837bf677899d7e55887f78e",
+      "text": "was"
+    },
+    "wat": {
+      "bit_rate_bps": 128000,
+      "bytes": 12288,
+      "channels": 1,
+      "file": "wat.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "587daa46a55c8f91371333311da1d836f01f8139f8526b7a8e65db5fee125a7b",
+      "text": "wat"
+    },
+    "weer": {
+      "bit_rate_bps": 128000,
+      "bytes": 15360,
+      "channels": 1,
+      "file": "weer.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "a120ca5aaee22db355e1f7162df55477ebd343b91ad3d5b94d44f6cb3b4a1ba0",
+      "text": "weer"
+    },
+    "zit": {
+      "bit_rate_bps": 128000,
+      "bytes": 11520,
+      "channels": 1,
+      "file": "zit.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "76d6c4e613ca1732b030258906256b1bf19bdcefc8c86b4282d00d958a2f2000",
+      "text": "zit"
+    },
+    "zoek": {
+      "bit_rate_bps": 128000,
+      "bytes": 32256,
+      "channels": 1,
+      "file": "zoek.mp3",
+      "format": "mp3",
+      "sample_rate_hz": 24000,
+      "sha256": "66448a9eb687841ea80f776b250af76e74273da470727ad92b65dfcfbe12e62f",
+      "text": "zoek"
+    }
+  },
+  "generation": {
+    "endpoint": "POST /v1/audio/speech",
+    "instructions": "Speak warmly, clearly, and encouragingly in Dutch for young children. Use a calm, moderate pace. Sound friendly and proud, never rushed or harsh. Say only the supplied Dutch word, once, in isolation. Pronounce it as a Dutch word, without spelling it out or adding a phrase.",
+    "locale": "nl-NL",
+    "model": "gpt-4o-mini-tts",
+    "narration_instructions": "Read the supplied Dutch text naturally and clearly for young beginning readers. Use a calm pace and pronounce all the words in order. Say only the supplied text.",
+    "provider": "openai",
+    "voice": "marin"
+  },
+  "version": 2
+}
