@@ -76,7 +76,7 @@ function pageInner(idx) {
         <div class="tip"><span class="ic">${IC.tap}</span><span>tik op een woord. dan hoor je het woord.</span></div>
         <div class="tip"><span class="ic">${IC.eye}</span><span>tik in de prent. dan gebeurt er iets.</span></div>
         <div class="tip"><span class="ic">${IC.arrow}</span><span>veeg of tik op de pijl. dan komt de volgende bladzijde.</span></div>
-        <div class="tip"><span class="ic">${IC.speak}</span><span>tik op de speaker. dan leest het boek voor.</span></div>
+        <div class="tip"><span class="ic">${IC.speak}</span><span>tik op de speaker. dan leest het boek voor.${typeof GENERATED_WORD_CLIPS !== 'undefined' && GENERATED_WORD_CLIPS ? '<br>stemgeluid is ai-gegenereerd.' : ''}</span></div>
       </div>
       <div class="van-art"><svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${mus({x:200,y:90,s:2.5})}</svg></div>
       <div class="lvl">avi start · kleine letters · korte woordjes · korte zinnetjes</div>`;

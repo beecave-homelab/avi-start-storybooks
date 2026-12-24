@@ -18,13 +18,13 @@ if (aviProblems) {
 
 let html = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(src, 'styles.css'), 'utf8');
-const clips = require('./src/words.json');
+const { clips, generated } = require('../../scripts/load-word-clips.js')(root);
 console.log(Object.keys(clips).length, 'word recordings');
 const scripts = ['util.js', 'art.js', 'scenes.js', 'pages.js', 'app.js']
   .map((f) => fs.readFileSync(path.join(src, 'js', f), 'utf8'));
 
 scripts.unshift('const STORY = ' + JSON.stringify(require('./story.js')) + ';');
-scripts.unshift('const CLIPS = ' + JSON.stringify(clips) + ';');
+scripts.unshift('const CLIPS = ' + JSON.stringify(clips) + '; const GENERATED_WORD_CLIPS = ' + generated + ';');
 html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}\n</style>`);
 html = html.replace(/\s*<script src="js\/util\.js"><\/script>[\s\S]*?<script src="js\/app\.js"><\/script>/, () =>
   `\n<script>\n${scripts.join('\n\n/* ---------------------------------------------------------------- */\n\n')}\n</script>`);

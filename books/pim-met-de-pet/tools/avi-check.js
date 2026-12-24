@@ -125,5 +125,5 @@ function run() {
   return errors.length;
 }
 
-module.exports = { checkWord, run, RULES };
+module.exports = { sandbox, checkWord, run, RULES };
 if (require.main === module) process.exit(run() ? 1 : 0);

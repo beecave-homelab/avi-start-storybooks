@@ -167,11 +167,27 @@ const TTS = {
   },
   cancel() {
     this.token++;
+    this.stopClip?.();
     if (!this.supported) return;
     try { speechSynthesis.cancel(); } catch (e) { /* niks */ }
   },
   /** spreekt een tekst en wacht tot hij klaar is (met veiligheids-timeout) */
-  speak(text, { rate = .85 } = {}) {
+  speak(text, { reading = false, rate = .85 } = {}) {
+    this.stopClip?.();
+    const clip = !reading && !AK.muted && typeof CLIPS !== 'undefined' && CLIPS[cleanWord(text)];
+    if (clip) {
+      if (this.supported) speechSynthesis.cancel();
+      const audio = this.clip = new Audio("data:audio/mpeg;base64," + clip);
+      return new Promise(resolve => {
+        const finish = () => {
+          if (this.clip === audio) { this.clip = null; this.stopClip = null; }
+          resolve();
+        };
+        this.stopClip = () => { audio.pause(); finish(); };
+        audio.onended = audio.onerror = finish;
+        audio.play().catch(finish);
+      });
+    }
     return new Promise((res) => {
       if (!this.supported || !this.voice || AK.muted || !text) return res();
       let done = false;

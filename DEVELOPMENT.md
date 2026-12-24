@@ -36,3 +36,36 @@ The checker applies a conservative project vocabulary profile, with up to four l
 The test suite checks the checker and every direct subdirectory of `books/`. For a detailed report run the checker on the individual draft with `--json`.
 
 See [AGENTS.md](AGENTS.md) for the editorial and delivery workflow.
+
+## Offline woordopnames
+
+De woordopnames zijn Nederlandse MP3's van OpenAI `gpt-4o-mini-tts` met stem
+`marin`. Elke opname bevat één tikwoord. Het profiel is 24 kHz, 128 kbps CBR,
+mono. De [woordenlijst en spreekinstructie](scripts/speech_inventory.py)
+liggen vast. Voorlezen van bladzijden gebruikt de lokale Nederlandse stem
+van het apparaat. [OpenAI Speech API](https://developers.openai.com/api/docs/guides/text-to-speech)
+
+Voer de generator uit in een omgeving die `OPENAI_API_KEY` via Hermes/BWS
+injecteert. De sleutel is alleen nodig bij het genereren. De generator schrijft
+een MP3 met de bijbehorende hash en opnamegegevens in `books/<boek>/audio/`.
+Zonder boekargument lopen de opdrachten alle vier de boeken langs.
+
+```sh
+python3 scripts/generate_openai_clips.py --only-missing
+python3 scripts/build_manifest.py
+python3 scripts/validate_audio_assets.py
+python3 scripts/publish.py
+```
+
+Gebruik bijvoorbeeld `python3 scripts/generate_openai_clips.py pim-met-de-pet --ids pet pim`
+om twee opnames opnieuw te maken. `--only-missing` slaat alleen bestanden over
+die nog overeenkomen met hun manifest. `build_manifest.py` maakt daarna
+`src/words.json` uit de gevalideerde MP3's. Neem de MP3's, het manifest en de
+woordenmap samen op in de wijziging. De gewone Node-build weigert een
+onvolledige of gewijzigde set. Het HTML-bestand bevat de opnames en de
+melding over AI-gegenereerd stemgeluid en werkt offline.
+
+Zolang een boek nog op zijn oorspronkelijke audioversie staat, accepteert de
+Node-build uitsluitend de drie vastgelegde oude woordenmappen of Pim zonder
+woordenmap. De expliciete validator eist voor elk opgegeven boek een volledige,
+gevalideerde OpenAI-set. Gebruik die validator als releasecontrole.

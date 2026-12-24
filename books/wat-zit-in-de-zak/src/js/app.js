@@ -76,7 +76,7 @@ function pageInner(idx) {
         <div class="tip"><span class="ic">${IC.tap}</span><span>tik op de zak.</span></div>
         <div class="tip"><span class="ic">${IC.eye}</span><span>waar is de mus?</span></div>
         <div class="tip"><span class="ic">${IC.arrow}</span><span>tik maar.</span></div>
-        <div class="tip"><span class="ic">${IC.speak}</span><span>tik en hoor.</span></div>
+        <div class="tip"><span class="ic">${IC.speak}</span><span>tik en hoor.${typeof GENERATED_WORD_CLIPS !== 'undefined' && GENERATED_WORD_CLIPS ? '<br>stemgeluid is ai-gegenereerd.' : ''}</span></div>
       </div>
       <div class="van-art"><svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${mus({x:200,y:90,s:2.5})}</svg></div>
       <div class="lvl">doe je mee?</div>`;
