@@ -90,6 +90,65 @@ class TestPackValidation(unittest.TestCase):
     def save_manifest(self):
         self.manifest_path.write_bytes(json_bytes(self.manifest))
 
+    def test_full_update_removes_retired_sentence_but_targeted_update_keeps_it(self):
+        key = "sentence:de pet is op."
+        old = self.audio / clip_filename(key)
+        old.write_bytes(FRAME)
+        self.manifest["clips"][key] = describe_clip(key, "de pet is op.", FRAME)
+        self.save_manifest()
+        with (
+            patch("generate_openai_clips.ROOT", self.folder.parents[1]),
+            patch("generate_openai_clips.synthesize") as request,
+        ):
+            args = ["generate", BOOK, "--only-missing"]
+            with patch.object(sys, "argv", args + ["--ids", "pet"]):
+                generate()
+            self.assertTrue(old.exists())
+            with patch.object(sys, "argv", args):
+                generate()
+            request.assert_not_called()
+        self.assertFalse(old.exists())
+        validate(BOOK, self.folder)
+
+    def test_modified_retired_recording_is_preserved(self):
+        key = "sentence:de pet is op."
+        old = self.audio / clip_filename(key)
+        old.write_bytes(b"local edit")
+        self.manifest["clips"][key] = describe_clip(key, "de pet is op.", FRAME)
+        self.save_manifest()
+        with (
+            patch("generate_openai_clips.ROOT", self.folder.parents[1]),
+            patch.object(sys, "argv", ["generate", BOOK, "--only-missing"]),
+            patch("sys.stderr"),
+            self.assertRaises(SystemExit),
+        ):
+            generate()
+        self.assertEqual(old.read_bytes(), b"local edit")
+        self.assertIn(key, json.loads(self.manifest_path.read_text())["clips"])
+
+    def test_silent_preview_for_new_book_only_without_audio(self):
+        book = "nieuw-boek"
+        folder = self.folder.with_name(book)
+        folder.mkdir()
+        with (
+            patch("validate_audio_assets.ROOT", self.folder.parents[1]),
+            patch.object(sys, "argv", ["validate", book, "--bundle"]),
+            patch.dict(os.environ, {"AVI_SILENT_PREVIEW": "1"}),
+            patch("builtins.print") as output,
+            patch("sys.stderr"),
+        ):
+            from validate_audio_assets import main
+            main()
+            self.assertEqual(json.loads(output.call_args.args[0]), {"clips": {}, "generated": False})
+            for invalid in ("../books/nieuw-boek", "bestaat-niet"):
+                with patch.object(sys, "argv", ["validate", invalid, "--bundle"]), self.assertRaises(SystemExit):
+                    main()
+            with patch.dict(os.environ, {"AVI_SILENT_PREVIEW": "0"}), self.assertRaises(SystemExit):
+                main()
+            (folder / "audio").mkdir()
+            with self.assertRaises(SystemExit):
+                main()
+
     def test_valid_pack_supplies_all_words_and_disclosure_flag(self):
         packed = load_for_build(BOOK, self.folder)
         self.assertTrue(packed["generated"])

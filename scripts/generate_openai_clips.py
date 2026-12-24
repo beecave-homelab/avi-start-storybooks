@@ -61,7 +61,8 @@ def generate_book(book, ids, only_missing, api_key, recordings):
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
         clips = read_manifest(book, audio) if manifest_path.exists() else {}
-        for key, word in clip_inventory(book).items():
+        inventory = clip_inventory(book)
+        for key, word in inventory.items():
             if ids and key not in ids:
                 continue
             path = audio / clip_filename(key)
@@ -80,6 +81,22 @@ def generate_book(book, ids, only_missing, api_key, recordings):
             write_atomic(path, data)
             write_atomic(manifest_path, json_bytes(manifest_for(book, clips), indent=2))
             print(f"{book}/{key}: pinned recording", flush=True)
+
+        # Only a complete run owns the whole inventory. Keep the old manifest
+        # until removal succeeds so an interrupted cleanup can be retried.
+        retired = clips.keys() - inventory.keys() if not ids else set()
+        active_files = {clip_filename(key) for key in inventory}
+        for key in retired:
+            name = clip_filename(key)
+            if name in active_files or os.path.basename(name) != name or clips[key].get("file") != name:
+                raise ValueError(f"{book}: invalid retired clip filename")
+            path = audio / name
+            if path.exists() and existing_clip(key, clips[key]["text"], path, clips) is None:
+                raise ValueError(f"{book}: refusing to remove modified recording {name}")
+            path.unlink(missing_ok=True)
+            del clips[key]
+        if retired:
+            write_atomic(manifest_path, json_bytes(manifest_for(book, clips), indent=2))
     finally:
         os.close(directory)
 
