@@ -7,7 +7,7 @@ import tempfile
 from base64 import b64encode
 from pathlib import Path
 
-from speech_inventory import PROFILE, ROOT, WORDS, generation, inventory
+from speech_inventory import PROFILE, ROOT, WORDS, clip_filename, clip_inventory, generation
 
 
 def read_json(path: Path):
@@ -68,7 +68,7 @@ def verify_mp3(data: bytes) -> None:
 def describe_clip(key: str, word: str, data: bytes) -> dict:
     verify_mp3(data)
     return {
-        "file": f"{key}.mp3",
+        "file": clip_filename(key),
         "text": word,
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
@@ -77,7 +77,7 @@ def describe_clip(key: str, word: str, data: bytes) -> dict:
 
 
 def manifest_for(book: str, clips: dict) -> dict:
-    return {"version": 1, "book": book, "generation": generation(), "clips": clips}
+    return {"version": 2, "book": book, "generation": generation(), "clips": clips}
 
 
 def read_manifest(book: str, audio: Path) -> dict:
@@ -90,15 +90,15 @@ def read_manifest(book: str, audio: Path) -> dict:
 
 
 def read_pack(book: str, audio: Path) -> dict[str, str]:
-    words = inventory(book)
+    words = clip_inventory(book)
     clips = read_manifest(book, audio)
     if clips.keys() != words.keys():
-        raise ValueError(f"{book}: manifest clip keys differ from the tap-word inventory")
-    if {path.name for path in audio.glob("*.mp3")} != {f"{key}.mp3" for key in words}:
-        raise ValueError(f"{book}: MP3 files differ from the tap-word inventory")
+        raise ValueError(f"{book}: manifest clip keys differ from the speech inventory")
+    if {path.name for path in audio.glob("*.mp3")} != {clip_filename(key) for key in words}:
+        raise ValueError(f"{book}: MP3 files differ from the speech inventory")
     embedded = {}
     for key, word in words.items():
-        data = (audio / f"{key}.mp3").read_bytes()
+        data = (audio / clip_filename(key)).read_bytes()
         try:
             expected = describe_clip(key, word, data)
         except ValueError as exc:
@@ -122,7 +122,7 @@ def main():
             write_atomic(folder / "src" / "words.json", json_bytes(embedded))
         except (OSError, ValueError) as exc:
             parser.exit(1, f"{exc}\n")
-        print(f"{book}: embedded {len(embedded)} word recordings")
+        print(f"{book}: embedded {len(embedded)} speech recordings")
 
 
 if __name__ == "__main__":

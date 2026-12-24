@@ -1,5 +1,9 @@
 """Approved Dutch tap-word recordings, keyed by their browser lookup value."""
+import hashlib
+import json
 import re
+import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +18,11 @@ INSTRUCTIONS = (
     "Say only the supplied Dutch word, once, in isolation. "
     "Pronounce it as a Dutch word, without spelling it out or adding a phrase."
 )
+NARRATION_INSTRUCTIONS = (
+    "Read the supplied Dutch text naturally and clearly for young beginning readers. "
+    "Use a calm pace and pronounce all the words in order. Say only the supplied text."
+)
+SENTENCE_PREFIX = "sentence:"
 PROFILE = {
     "format": RESPONSE_FORMAT,
     "sample_rate_hz": 24000,
@@ -40,12 +49,32 @@ def clean_word(text: str) -> str:
     return re.sub(r"[^a-zà-ÿ'-]", "", text.lower())
 
 
+@lru_cache(maxsize=None)
+def spoken_text(book: str) -> dict:
+    return json.loads(subprocess.check_output([
+        "node", ROOT / "scripts" / "extract-spoken-text.js", ROOT / "books" / book,
+    ], text=True))
+
+
 def inventory(book: str) -> dict[str, str]:
     words = WORDS[book].split()
     entries = {clean_word(word): word for word in words}
     if "" in entries or len(entries) != len(words):
         raise ValueError(f"{book}: empty or duplicate clip key")
+    words_in_book = {clean_word(word) for word in spoken_text(book)["words"]} - {""}
+    return {key: key for key in sorted(entries.keys() | words_in_book)}
+
+
+def clip_inventory(book: str) -> dict[str, str]:
+    entries = inventory(book)
+    entries.update({SENTENCE_PREFIX + line: line for line in sorted(spoken_text(book)["sentences"])})
     return entries
+
+
+def clip_filename(key: str) -> str:
+    if key.startswith(SENTENCE_PREFIX):
+        return "line-" + hashlib.sha256(key.encode()).hexdigest() + ".mp3"
+    return key + ".mp3"
 
 
 def generation() -> dict:
@@ -55,5 +84,6 @@ def generation() -> dict:
         "model": MODEL,
         "voice": VOICE,
         "instructions": INSTRUCTIONS,
+        "narration_instructions": NARRATION_INSTRUCTIONS,
         "locale": "nl-NL",
     }

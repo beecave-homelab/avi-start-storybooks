@@ -186,13 +186,13 @@ async function main() {
     await click('.thumb:last-child', 900);
     record('the last thumbnail opens the last page', await ev(`(${VISIBLE_PAGES}).some((p) => +p.dataset.idx === PAGES.length - 1)`));
     await click('[data-nav="read"]', 500);
-    if (await ev('!!TTS.voice')) {
+    if (await ev('TTS.recorded')) {
       record('the read-aloud button switches on', await ev(`
         document.querySelector('[data-nav="read"].on')?.getAttribute('aria-pressed') === 'true'
       `));
       await click('[data-nav="read"]', 200);
     } else {
-      record('no local Dutch voice: message shown and read-aloud stays off', await ev(`
+      record('no installed speech pack: message shown and read-aloud stays off', await ev(`
         document.querySelector('#toast.show')?.textContent.includes('voorlezen gaat niet') &&
         document.querySelector('[data-nav="read"]:not(.on)')?.getAttribute('aria-pressed') === 'false'
       `));

@@ -7,7 +7,10 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from build_manifest import describe_clip, json_bytes, manifest_for, read_manifest, write_atomic
-from speech_inventory import INSTRUCTIONS, MODEL, RESPONSE_FORMAT, ROOT, SPEECH_PATH, VOICE, WORDS, inventory
+from speech_inventory import (
+    INSTRUCTIONS, MODEL, NARRATION_INSTRUCTIONS, RESPONSE_FORMAT, ROOT, SENTENCE_PREFIX,
+    SPEECH_PATH, VOICE, WORDS, clip_filename, clip_inventory,
+)
 
 ENDPOINT = f"https://api.openai.com{SPEECH_PATH}"
 
@@ -17,7 +20,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def synthesize(word: str, api_key: str) -> bytes:
+def synthesize(word: str, api_key: str, *, instructions=INSTRUCTIONS) -> bytes:
     request = Request(
         ENDPOINT,
         data=json.dumps({
@@ -25,7 +28,7 @@ def synthesize(word: str, api_key: str) -> bytes:
             "voice": VOICE,
             "input": word,
             "response_format": RESPONSE_FORMAT,
-            "instructions": INSTRUCTIONS,
+            "instructions": instructions,
         }).encode("utf-8"),
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
     )
@@ -58,19 +61,20 @@ def generate_book(book, ids, only_missing, api_key, recordings):
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
         clips = read_manifest(book, audio) if manifest_path.exists() else {}
-        for key, word in inventory(book).items():
+        for key, word in clip_inventory(book).items():
             if ids and key not in ids:
                 continue
-            path = audio / f"{key}.mp3"
+            path = audio / clip_filename(key)
             data = existing_clip(key, word, path, clips) if only_missing else None
             if data is not None:
-                recordings.setdefault(word, data)
+                recordings.setdefault(key, data)
                 continue
-            if word not in recordings:
+            if key not in recordings:
                 if not api_key:
                     raise ValueError("OPENAI_API_KEY is missing from the environment")
-                recordings[word] = synthesize(word, api_key)
-            data = recordings[word]
+                instructions = NARRATION_INSTRUCTIONS if key.startswith(SENTENCE_PREFIX) else INSTRUCTIONS
+                recordings[key] = synthesize(word, api_key, instructions=instructions)
+            data = recordings[key]
             clips[key] = describe_clip(key, word, data)
             audio.mkdir(exist_ok=True)
             write_atomic(path, data)
@@ -91,7 +95,7 @@ def main():
         if book not in WORDS:
             parser.error(f"unknown book: {book}")
     if args.ids and (
-        len(books) != 1 or set(args.ids) - inventory(books[0]).keys()
+        len(books) != 1 or set(args.ids) - clip_inventory(books[0]).keys()
     ):
         parser.error("--ids requires one book and valid clip keys for that book")
 

@@ -16,7 +16,7 @@ De maan is sip. Ze mist een maatje. Poes pakt een koek en gaat op weg. Maar hoe 
 - Tik op de luidspreker om mee te luisteren. Met de slak gaat het wat langzamer.
 - Oefen na het verhaal met de woordjes of ga op zoek in de zoekplaat.
 
-Voor het voorlezen van hele bladzijden heb je een Nederlandse stem op je apparaat nodig. Van veel losse woorden zit de uitspraak al in het boek.
+De Nederlandse Marin-opnames voor woorden, zinnen en tekstballonnen zitten in het boek en werken offline. Het stemgeluid is AI-gegenereerd.
 
 ## De maan in de pan
 

@@ -37,18 +37,17 @@ The test suite checks the checker and every direct subdirectory of `books/`. For
 
 See [AGENTS.md](AGENTS.md) for the editorial and delivery workflow.
 
-## Offline woordopnames
+## Offline Marin-opnames bouwen
 
-De woordopnames zijn Nederlandse MP3's van OpenAI `gpt-4o-mini-tts` met stem
-`marin`. Elke opname bevat één tikwoord. Het profiel is 24 kHz, 128 kbps CBR,
-mono. De [woordenlijst en spreekinstructie](scripts/speech_inventory.py)
-liggen vast. Voorlezen van bladzijden gebruikt de lokale Nederlandse stem
-van het apparaat. [OpenAI Speech API](https://developers.openai.com/api/docs/guides/text-to-speech)
+De vier boeken gebruiken OpenAI `gpt-4o-mini-tts` met stem `marin` voor
+tikwoorden, voorleesregels en tekstballonnen. De MP3's worden op 24 kHz,
+128 kbps CBR en mono geleverd. De inventaris volgt de boekbron. Bij het
+voorlezen licht de hele regel op zolang de opname speelt.
+[OpenAI Speech API](https://developers.openai.com/api/docs/guides/text-to-speech)
 
-Voer de generator uit in een omgeving die `OPENAI_API_KEY` via Hermes/BWS
-injecteert. De sleutel is alleen nodig bij het genereren. De generator schrijft
-een MP3 met de bijbehorende hash en opnamegegevens in `books/<boek>/audio/`.
-Zonder boekargument lopen de opdrachten alle vier de boeken langs.
+Laat Hermes/BWS `OPENAI_API_KEY` injecteren voor het genereren. De overige
+opdrachten werken lokaal zonder sleutel. Zonder boekargument verwerken ze
+alle vier de boeken.
 
 ```sh
 python3 scripts/generate_openai_clips.py --only-missing
@@ -57,15 +56,7 @@ python3 scripts/validate_audio_assets.py
 python3 scripts/publish.py
 ```
 
-Gebruik bijvoorbeeld `python3 scripts/generate_openai_clips.py pim-met-de-pet --ids pet pim`
-om twee opnames opnieuw te maken. `--only-missing` slaat alleen bestanden over
-die nog overeenkomen met hun manifest. `build_manifest.py` maakt daarna
-`src/words.json` uit de gevalideerde MP3's. Neem de MP3's, het manifest en de
-woordenmap samen op in de wijziging. De gewone Node-build weigert een
-onvolledige of gewijzigde set. Het HTML-bestand bevat de opnames en de
-melding over AI-gegenereerd stemgeluid en werkt offline.
-
-Zolang een boek nog op zijn oorspronkelijke audioversie staat, accepteert de
-Node-build uitsluitend de drie vastgelegde oude woordenmappen of Pim zonder
-woordenmap. De expliciete validator eist voor elk opgegeven boek een volledige,
-gevalideerde OpenAI-set. Gebruik die validator als releasecontrole.
+Neem de MP3's, het manifest en de ingebouwde opnamekaart `src/words.json`
+samen op in de wijziging. `--only-missing` hergebruikt uitsluitend intacte,
+vastgelegde opnames. De gewone build vereist een compleet gevalideerd pakket.
+Met `AVI_SILENT_PREVIEW=1` kun je boeken zonder audiomap lokaal bekijken.

@@ -1,20 +1,11 @@
 """Validate the static voice pack and its exact embedded word map."""
 import argparse
-import hashlib
 import json
+import os
 from pathlib import Path
 
 from build_manifest import read_json, read_pack
 from speech_inventory import ROOT, WORDS
-
-# These three pre-migration maps have no provider metadata. During rollout only
-# these exact snapshots can build without a pack, and never get the AI label.
-LEGACY_SHA256 = {
-    "de-kat-op-de-maan": "bdd970c62d482e0f0b96fdae7f5aaa68035343b65c51518ab5921c042a0f1367",
-    "de-maan-in-de-pan": "822027c46787e14549ce8a96c9604fdce4592b5acce2804b89473faeec2142c2",
-    "wat-zit-in-de-zak": "46f02864b373cb46ec6c830aba54e7c3457787f34e2b232e22ba40c90646019b",
-}
-
 
 def validate(book: str, folder: Path) -> dict:
     embedded = read_pack(book, folder / "audio")
@@ -24,13 +15,8 @@ def validate(book: str, folder: Path) -> dict:
 
 
 def load_for_build(book: str, folder: Path) -> dict:
-    audio = folder / "audio"
-    words = folder / "src" / "words.json"
-    if not audio.exists():
-        if book == "pim-met-de-pet" and not words.exists():
-            return {"clips": {}, "generated": False}
-        if words.is_file() and hashlib.sha256(words.read_bytes()).hexdigest() == LEGACY_SHA256.get(book):
-            return {"clips": read_json(words), "generated": False}
+    if os.environ.get("AVI_SILENT_PREVIEW") == "1" and not (folder / "audio").exists():
+        return {"clips": {}, "generated": False}
     return {"clips": validate(book, folder), "generated": True}
 
 
@@ -50,7 +36,7 @@ def main():
             if args.bundle:
                 print(json.dumps(load_for_build(book, folder), ensure_ascii=False))
             else:
-                print(f"{book}: {len(validate(book, folder))} verified word recordings")
+                print(f"{book}: {len(validate(book, folder))} verified speech recordings")
         except (OSError, ValueError) as exc:
             parser.exit(1, f"{exc}\n")
 

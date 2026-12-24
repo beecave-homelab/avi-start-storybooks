@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_manifest import describe_clip, json_bytes, manifest_for, read_pack
 from generate_openai_clips import main as generate, synthesize
-from speech_inventory import WORDS, clean_word, inventory
+from speech_inventory import INSTRUCTIONS, WORDS, clean_word, clip_filename, clip_inventory, inventory
 from validate_audio_assets import load_for_build, validate
 
 BOOK = "pim-met-de-pet"
@@ -81,8 +81,8 @@ class TestPackValidation(unittest.TestCase):
         self.bundle.parent.mkdir()
         self.manifest_path = self.audio / "manifest.json"
         self.manifest = manifest_for(BOOK, {})
-        for key, word in inventory(BOOK).items():
-            (self.audio / f"{key}.mp3").write_bytes(FRAME)
+        for key, word in clip_inventory(BOOK).items():
+            (self.audio / clip_filename(key)).write_bytes(FRAME)
             self.manifest["clips"][key] = describe_clip(key, word, FRAME)
         self.save_manifest()
         self.bundle.write_bytes(json_bytes(read_pack(BOOK, self.audio)))
@@ -93,7 +93,7 @@ class TestPackValidation(unittest.TestCase):
     def test_valid_pack_supplies_all_words_and_disclosure_flag(self):
         packed = load_for_build(BOOK, self.folder)
         self.assertTrue(packed["generated"])
-        self.assertEqual(set(packed["clips"]), set(inventory(BOOK)))
+        self.assertEqual(set(packed["clips"]), set(clip_inventory(BOOK)))
 
     def test_wrong_provider_model_or_voice_is_rejected(self):
         for field in ("provider", "model", "voice"):
@@ -109,6 +109,12 @@ class TestPackValidation(unittest.TestCase):
         self.manifest_path.unlink()
         with self.assertRaises(FileNotFoundError):
             load_for_build(BOOK, self.folder)
+
+    def test_missing_narration_is_rejected(self):
+        del self.manifest["clips"]["sentence:dit is pim."]
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "speech inventory"):
+            validate(BOOK, self.folder)
 
     def test_missing_word_is_rejected(self):
         del self.manifest["clips"]["pet"]
@@ -149,7 +155,7 @@ class TestPackValidation(unittest.TestCase):
             patch("builtins.print"),
         ):
             generate()
-        synthesize.assert_called_once_with("pet", "test-key")
+        synthesize.assert_called_once_with("pet", "test-key", instructions=INSTRUCTIONS)
         validate(BOOK, self.folder)
 
 
