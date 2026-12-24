@@ -163,12 +163,12 @@
     },
     "kan": {
       "bit_rate_bps": 128000,
-      "bytes": 8064,
+      "bytes": 16128,
       "channels": 1,
       "file": "kan.mp3",
       "format": "mp3",
       "sample_rate_hz": 24000,
-      "sha256": "0f5d61a0db9000c765527b3e492a0c17e271a271e227e7d6243687efb8b9c45a",
+      "sha256": "4a6e346c344dc689cc7c427be1c07ddec6850f621e85b5ea56da958dfb234bbd",
       "text": "kan"
     },
     "kip": {

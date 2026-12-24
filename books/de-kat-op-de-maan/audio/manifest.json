@@ -123,12 +123,12 @@
     },
     "hoor": {
       "bit_rate_bps": 128000,
-      "bytes": 11520,
+      "bytes": 19200,
       "channels": 1,
       "file": "hoor.mp3",
       "format": "mp3",
       "sample_rate_hz": 24000,
-      "sha256": "ef7de12762efdc7168c37cbb556dbd9bac4b995065f4a3826a80f5cb6416be22",
+      "sha256": "21571fc022d7adfa778efa8ef33a8de09a14ec31f39ee29db7c18cfedf49f954",
       "text": "hoor"
     },
     "hop": {

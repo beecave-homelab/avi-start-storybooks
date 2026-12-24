@@ -209,6 +209,32 @@ async function main() {
     await click('[data-nav="home"]', 900);
     record('the home button returns to the cover', await ev(`(${VISIBLE_PAGES}).some((p) => p.dataset.idx === '0')`));
 
+    // 3b. the offline clip pack: every embedded clip decodes with normal amplitude
+    const pack = await ev(`(async () => {
+      if (typeof CLIPS === 'undefined' || !CLIPS || typeof GENERATED_WORD_CLIPS === 'undefined' || !GENERATED_WORD_CLIPS) return { present: false };
+      const ctx = new OfflineAudioContext({ numberOfChannels: 1, length: 1, sampleRate: 24000 });
+      const problems = [];
+      let total = 0;
+      for (const [key, b64] of Object.entries(CLIPS)) {
+        const raw = atob(b64);
+        const bytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        try {
+          const buf = await ctx.decodeAudioData(bytes.buffer);
+          const channel = buf.getChannelData(0);
+          let peak = 0;
+          for (let i = 0; i < channel.length; i++) { const amp = Math.abs(channel[i]); if (amp > peak) peak = amp; }
+          total++;
+          if (peak < 0.0005 || buf.duration < 0.05) problems.push(key + ' (peak ' + peak.toFixed(4) + ', ' + buf.duration.toFixed(2) + ' s)');
+        } catch (error) {
+          problems.push(key + ' (undecodable)');
+        }
+      }
+      return { present: true, total, problems };
+    })()`);
+    if (pack.present) record(`every embedded clip decodes loud enough to hear (${pack.total} clips)`, pack.problems.length === 0, pack.problems.slice(0, 4).join(' | '));
+    else record('the smoke run carried no offline clip pack', true);
+
     // 4. portrait: rotate hint, then one page per view
     await session.send('Emulation.setDeviceMetricsOverride', { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true });
     await sleep(800);
