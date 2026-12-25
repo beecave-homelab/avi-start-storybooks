@@ -1,0 +1,42 @@
+name: Boekenkast publiceren
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+      - 'scripts/deploy.sh'
+      - 'scripts/verify-pages.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: bookshelf-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A delayed run or retry must never roll back a newer release.
+          ref: main
+      - name: Publiceer de vastgelegde bestanden uit docs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sh scripts/deploy.sh
+      - name: Start de Pages-build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A push with GITHUB_TOKEN does not trigger a Pages build by itself.
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Vergelijk de live boekenkast met docs
+        run: sh scripts/verify-pages.sh
