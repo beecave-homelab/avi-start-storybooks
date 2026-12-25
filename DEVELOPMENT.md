@@ -4,7 +4,8 @@ Use Node.js 22+ and Python 3.9+. Start with the draft workflow below. Give each 
 
 1. Run `python3 -m unittest discover -s tests -v` and `python3 scripts/publish.py`. The latter builds all listed books, copies standalone files to dist/ and generates the shelf in docs/.
 2. From each book folder run `CHROME=/path/to/dedicated/chromium node tools/smoke-test.js`. Review the generated site and downloads. Remove obsolete docs files explicitly when retiring a title.
-3. Commit reviewed sources and docs on main. Push main, then run `sh scripts/deploy.sh` to publish the committed docs tree on gh-pages. The site uses relative URLs and needs no server-side code.
+3. Commit the reviewed sources and generated `docs/` together. When a merge or push to `main` changes the site or deployment scripts, **Boekenkast publiceren** publishes the latest committed `docs/` tree to `gh-pages`, requests a Pages build and compares the live files with that tree. Keep Pages configured to serve the root of `gh-pages`.
+4. To retry, run **Actions → Boekenkast publiceren → Run workflow** on `main`. A retry uses the latest `main`, even if the previous push to `gh-pages` already succeeded. Run `sh scripts/verify-pages.sh` from the published checkout to repeat the live check locally.
 
 ## Book style
 
