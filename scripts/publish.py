@@ -44,6 +44,8 @@ for old in output.iterdir():
 for folder, filename in books:
     shutil.copyfile(dist / filename, output / filename)
     shutil.copyfile(folder / 'cover.svg', output / (folder.name + '.svg'))
+for asset in ('manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'):
+    shutil.copyfile(root / 'scripts/pwa' / asset, output / asset)
 template = (root / 'scripts/shelf.html').read_text()
 (output / 'index.html').write_text(template.replace('<!--books-->', '\n'.join(cards)))
 (output / '.nojekyll').touch()
