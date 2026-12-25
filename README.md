@@ -4,6 +4,10 @@
 
 Nederlandstalige prentenboeken voor kinderen die net leren lezen. De verhalen hebben korte zinnen en eenvoudige woorden op AVI Start-niveau. Je kind kan zelf lezen, meeluisteren en op de tekeningen tikken om woorden te ontdekken.
 
+## Op het beginscherm van je iPhone
+
+Open de boekenkast in Safari, tik op **Deel** en kies **Zet op beginscherm**. Laat **Open als webapp** aanstaan en tik op **Voeg toe**. Tik daarna op het boekicoon om de kast te openen.
+
 ## De kat op de maan
 
 [<img src="docs/de-kat-op-de-maan.svg" width="240" alt="Poes zit op een lachende maan tussen de sterren">](https://beecave-homelab.github.io/avi-start-storybooks/de-kat-op-de-maan.html)
@@ -47,3 +51,7 @@ Pet op en niemand ziet je meer. Denkt Pim. Maar hoe weet Kip dan wie er van de k
 Kies in de [boekenkast](https://beecave-homelab.github.io/avi-start-storybooks/) **download html**. Het hele boek zit in één bestand. Open het in je browser om zonder internet te lezen of stuur het door aan iemand anders.
 
 De ingevulde naam en de gevonden woorden blijven in je eigen browser. Je deelt ze dus niet mee als je het boek doorstuurt.
+
+## Voor beheerders
+
+Het webappmanifest en de appiconen staan in [scripts/pwa/](scripts/pwa/). Bij het bouwen kopieert `python3 scripts/publish.py` het manifest en de drie PNG-iconen naar `docs/`.
